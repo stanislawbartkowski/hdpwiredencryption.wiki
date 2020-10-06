@@ -37,6 +37,12 @@ Ranger->Configs->Advanced<br>
 | External URL | HTTPS URL | https://hdm2.sb.com:6182
 | ranger.https.attrib.keystore.file | Keystore location | /etc/security/serverKeys/truststore.jks 
 | ranger.service.https.attrib.keystore.pass | Keystore password | secret
+| ranger.service.https.attrib.keystore.keyalias | Keystore alias | server
+| ranger.service.https.attrib.ssl.enabled | SSL enable | On
+| ranger.service.https.port | SSL port, should correspond to External URL | 6182
+| ranger.service.https.attrib.keystore.file | The same value as provided for  ranger.https.attrib.keystore.file | /etc/security/serverKeys/truststore.jks
+
+Restart Ranger component
 
 
 
