@@ -31,4 +31,13 @@ Certificate fingerprint (SHA1): A9:EE:70:29:30:4B:62:27:64:90:F2:1E:A5:C0:08:93:
 
 Ranger->Configs->Advanced<br>
 
+| Parameter   | Description | Sample value
+| ------------- | ------------- | ----------- |
+| HTTP enabled  | Disable HTTP, HTTPS only | Off
+| External URL | HTTPS URL | https://hdm2.sb.com:6182
+| ranger.https.attrib.keystore.file | Keystore location | /etc/security/serverKeys/truststore.jks 
+| ranger.service.https.attrib.keystore.pass | Keystore password | secret
+
+
+
 
