@@ -11,7 +11,7 @@ Create Ranger Admin CA keystore. One can also reuse existing keystore deployed o
 
 | Parameter   | Sample value |
 | ------------- | ------------- |
-| Location of keystore  | /etc/security/serverKeys/truststore.jks 
+| Location of keystore  | /etc/security/serverKeys/keystore.jks 
 | Keystore password | secret
 | Keystore alias corresponding to certificate | server
 
@@ -53,7 +53,7 @@ Ranger->Configs->Advanced<br>
 | ------------- | ------------- | ----------- |
 | HTTP enabled  | Disable HTTP, HTTPS only | Off
 | External URL | HTTPS URL | https://hdm2.sb.com:6182
-| ranger.https.attrib.keystore.file | Keystore location | /etc/security/serverKeys/truststore.jks 
+| ranger.https.attrib.keystore.file | Keystore location | /etc/security/serverKeys/keystore.jks 
 | ranger.service.https.attrib.keystore.pass | Keystore password | secret
 | ranger.service.https.attrib.keystore.keyalias | Keystore alias | server
 | ranger.service.https.attrib.ssl.enabled | SSL enable | On
