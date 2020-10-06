@@ -27,5 +27,8 @@ Your keystore contains 1 entry
 server, 2020-10-05, trustedCertEntry, 
 Certificate fingerprint (SHA1): A9:EE:70:29:30:4B:62:27:64:90:F2:1E:A5:C0:08:93:73:BC:AC:32
 ```
+# Configure
+
+Ranger->Configs->Advanced<br>
 
 
