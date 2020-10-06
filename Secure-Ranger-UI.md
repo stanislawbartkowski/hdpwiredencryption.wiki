@@ -7,5 +7,25 @@ Several practical steps
 
 # Preparation
 
-Create Ambari Admin CA keystore. Assuming
+Create Ranger Admin CA keystore. One can also reuse existing keystore deployed on the same node. Collect the configuration data.
+
+| Parameter   | Sample value |
+| ------------- | ------------- |
+| Location of keystore  | /etc/security/serverKeys/truststore.jks 
+| Keystore password | secret
+| Keystore alias corresponding to certificate | server
+
+Verify<br>
+> keytool -list -keystore  /etc/security/serverKeys/truststore.jks 
+```
+Enter keystore password:  
+Keystore type: jks
+Keystore provider: SUN
+
+Your keystore contains 1 entry
+
+server, 2020-10-05, trustedCertEntry, 
+Certificate fingerprint (SHA1): A9:EE:70:29:30:4B:62:27:64:90:F2:1E:A5:C0:08:93:73:BC:AC:32
+```
+
 
