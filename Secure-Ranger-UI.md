@@ -40,7 +40,7 @@ Ranger->Configs->Advanced<br>
 | ranger.service.https.attrib.keystore.keyalias | Keystore alias | server
 | ranger.service.https.attrib.ssl.enabled | SSL enable | On
 | ranger.service.https.port | SSL port, should correspond to External URL | 6182
-| ranger.service.https.attrib.keystore.file | The same value as provided for  ranger.https.attrib.keystore.file | /etc/security/serverKeys/truststore.jks
+| ranger.service.https.attrib.keystore.file | The same value as provided for  ranger.https.attrib.keystore.file<br>Add in "Custom ranger-admin-site" panel  | /etc/security/serverKeys/truststore.jks
 
 Restart Ranger component
 
