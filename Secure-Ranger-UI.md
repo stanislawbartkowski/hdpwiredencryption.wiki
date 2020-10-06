@@ -15,15 +15,6 @@ Create Ranger Admin CA keystore. One can also reuse existing keystore deployed o
 | Keystore password | secret
 | Keystore alias corresponding to certificate | server
 
-Also prepare truststore for Ranger UserSync component. UserSync truststore should be created on the node where UserSync is running, it is usually a different node then Ranger Admin UI.
-
-https://docs.cloudera.com/HDPDocuments/HDP3/HDP-3.1.5/configuring-wire-encryption/content/configuring_ambari_ranger_ssl_using_public_ca_certificates_configuring_ranger_usersync.html
-
-| Parameter | Sample value |
-| ------------- | ------------- |
-| Ranger UserSync truststore | /etc/security/serverKeys/truststore.jks 
-| Ranger UserSync password | secret
-
 Verify<br>
 > keytool -list -keystore  /etc/security/serverKeys/truststore.jks 
 ```
@@ -36,6 +27,24 @@ Your keystore contains 1 entry
 server, 2020-10-05, trustedCertEntry, 
 Certificate fingerprint (SHA1): A9:EE:70:29:30:4B:62:27:64:90:F2:1E:A5:C0:08:93:73:BC:AC:32
 ```
+
+Also, prepare truststore for Ranger UserSync component. UserSync truststore should be created on the node where UserSync is running, it is usually a different node then Ranger Admin UI.
+
+https://docs.cloudera.com/HDPDocuments/HDP3/HDP-3.1.5/configuring-wire-encryption/content/configuring_ambari_ranger_ssl_using_public_ca_certificates_configuring_ranger_usersync.html
+
+| Parameter | Sample value |
+| ------------- | ------------- |
+| Ranger UserSync truststore | /etc/security/serverKeys/truststore.jks 
+| Ranger UserSync password | secret
+
+The same for Ranger TagSync component
+
+| Parameter | Sample value |
+| ------------- | ------------- |
+| Ranger TagSync truststore | /etc/security/serverKeys/truststore.jks 
+| Ranger TagSync password | secret
+
+
 # Configure
 
 Ranger->Configs->Advanced<br>
@@ -57,6 +66,13 @@ Ranger->Configs->Advanced ranger-ugsync-site
 | ------------- | ------------- | ----------- |
 | ranger.usersync.truststore.file | Ranger UserSync truststore | /etc/security/serverKeys/truststore.jks
 | ranger.usersync.truststore.password | UserSync truststore password| secret
+
+Ranger->Configs->Advanced ranger-tagsync-policymgr-ssl
+
+| Parameter   | Description | Sample value
+| ------------- | ------------- | ----------- |
+| xasecure.policymgr.clientssl.truststore | Ranger TagSync truststore | /etc/security/serverKeys/truststore.jks
+| xasecure.policymgr.clientssl.truststore.password | TagSync truststore password| secret
 
 Restart Ranger component
 
