@@ -4,7 +4,7 @@ Make Oozie UI listening on a secure port is simple and straightforward.
 
 https://docs.cloudera.com/HDPDocuments/HDP3/HDP-3.1.5/configuring-wire-encryption/content/enable_ssl_on_oozie.html
 
-# Prepare truststore
+# Prepare keystore
 
 Create keystore using certificates obtained from CA or make self-signed certificate. The trustore should be located on the node hosting OOzie server.
 
