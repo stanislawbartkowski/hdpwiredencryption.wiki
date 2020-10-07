@@ -46,7 +46,7 @@ Restart Oozie server.
 
 # Verify
 
-Launch Oozie console using secure https: https://<oozie server>:11443/oozie
+Launch Oozie console using secure https: HTTP : https//<oozie server>:11443/oozie
 
 
 
