@@ -99,6 +99,11 @@ Ranger->Configs->Advanced ranger-tagsync-policymgr-ssl
 
 Restart Ranger component
 
+# Verify
+
+Launch Ranger UI console. Pat attention that it is accessed using a secure connection.
+
+
 
 
 
