@@ -56,13 +56,17 @@ Move the certificate to the machine where UserSync component is running. On the 
 | Ranger UserSync truststore | /etc/ranger/usersync/conf/truststore-usersync.jks
 | Ranger UserSync password | secret
 
-The same for Ranger TagSync component. Move the 
+The same for Ranger TagSync component. Move the ranger certificate to TagSync machine.<br> On the TagSync node create a truststore file.
+
+> cd /etc/ranger/tagsync/conf<br>
+> keytool -import -file ranger-admin-trust.cer -alias rangeradmintrust -keystore truststore-tagsync.jks<br>
+> chown ranger:ranger truststore-tagsync.jks <br>
+> chmod 400 truststore-tagsync.jks<br>
 
 | Parameter | Sample value |
 | ------------- | ------------- |
-| Ranger TagSync truststore | /etc/security/serverKeys/truststore.jks 
+| Ranger TagSync truststore | /etc/ranger/tagsync/conf/truststore-tagsync.jks
 | Ranger TagSync password | secret
-
 
 # Configure
 
