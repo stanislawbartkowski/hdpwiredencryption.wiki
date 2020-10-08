@@ -171,6 +171,8 @@ On Ranger Admin node.
 JAVA_OPTS=" ${JAVA_OPTS} -Djavax.net.ssl.trustStore=/etc/ranger/admin/conf/ranger-admin-truststore.jks -Djavax.net.ssl.trustStorePassword=secret"
 ```
 
+Restart Ranger service<br>
+
 ## Configure HDFS Ranger Plugin 
 
 HDFS->Configs->Advance->Advanced ranger-hdfs-policymgr-ssl 
@@ -182,6 +184,9 @@ HDFS->Configs->Advance->Advanced ranger-hdfs-policymgr-ssl
 | xasecure.policymgr.clientssl.truststore | /etc/hadoop/conf/ranger-plugin-truststore.jks
 | xasecure.policymgr.clientssl.truststore.password | secret
 
+Restart HDFS
+
+## 
 
 
 
