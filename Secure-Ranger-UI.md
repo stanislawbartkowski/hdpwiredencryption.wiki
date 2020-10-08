@@ -145,6 +145,7 @@ What is the name of your organizational unit?
 > chmod 400 ranger-plugin-keystore.jks <br>
 
 Create Ranger HDFS truststore, import Ranger Admin certificate.
+
 > keytool -import -file /root/ranger-admin-trust.cer -alias rangeradmintrust -keystore ranger-plugin-truststore.jks <br>
 > chmod 400 ranger-plugin-truststore.jks <br>
 > chown hdfs:hdfs ranger-plugin-truststore.jks <br>
