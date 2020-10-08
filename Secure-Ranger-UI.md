@@ -11,6 +11,14 @@ Several practical steps
 
 # Preparation
 
+Discover how Ranger components are deployed. Usually, they are not packed on a single node.
+
+| Service | Node |
+| ----- | ----- |
+| Ranger Admin | hdm2.sb.com
+| UserSync | hdm2.sb.com
+| TagSync | hdw2.sb.com
+
 On Ranger Admin node, create Ranger Admin keystore using CA certificates or self-signed certificates. Collect the configuration data.
 
 Self-signed certificates<br>
