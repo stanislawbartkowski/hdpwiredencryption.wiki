@@ -82,8 +82,8 @@ Export HBase plugin certificate<br>
 
 On Ranger Admin node, import certificate into Ranger Admin trustore, use a different alias name.
 
-> keytool -import -file /root/ranger-hbaseAgent-trust.cer -alias rangerHBaseAgentTrust -keystore ranger-admin-truststore.jks<br>
 > cd /etc/ranger/admin/conf<br>
+> keytool -import -file /root/ranger-hbaseAgent-trust.cer -alias rangerHBaseAgentTrust -keystore ranger-admin-truststore.jks<br>
 
 ## Configure HBase Ranger plugin
 
