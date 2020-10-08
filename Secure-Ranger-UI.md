@@ -3,20 +3,30 @@ Ranger Admin UI configuration for secure HTTP is pretty easy.
 
 https://docs.cloudera.com/HDPDocuments/HDP3/HDP-3.1.5/configuring-wire-encryption/content/configuring_ambari_ranger_ssl_using_public_ca_certificates_configuring_ranger_admin.html
 
+Self-signed certificates.
+
+https://docs.cloudera.com/HDPDocuments/HDP3/HDP-3.1.5/configuring-wire-encryption/content/configuring_ambari_ranger_ssl_using_a_self_signed_certificate_configuring_ranger_admin.html
+
 Several practical steps
 
 # Preparation
 
-Create Ranger Admin CA keystore. One can also reuse existing keystore deployed on the same node. Collect the configuration data.
+Create Ranger Admin keystore using CA certificates or self-signed certificates. Collect the configuration data.
+
+Self-signed certificates<br>
+> cd /etc/ranger/admin/conf<br>
+> keytool -genkey -keyalg RSA -alias rangeradmin -keystore ranger-admin-keystore.jks -storepass xasecure -validity 360 -keysize 2048<br>
+> chown ranger:ranger ranger-admin-keystore.jks<br>
+> chmod 400 ranger-admin-keystore.jks<br>
 
 | Parameter   | Sample value |
 | ------------- | ------------- |
-| Location of keystore  | /etc/security/serverKeys/keystore.jks 
+| Location of keystore  | /etc/ranger/admin/conf/ranger-admin-keystore.jks 
 | Keystore password | secret
 | Keystore alias corresponding to certificate | server
 
-Verify<br>
-> keytool -list -keystore  /etc/security/serverKeys/truststore.jks 
+Verify keystore and password<br>
+> keytool -list -keystore  /etc/ranger/admin/conf/ranger-admin-keystore.jks 
 ```
 Enter keystore password:  
 Keystore type: jks
