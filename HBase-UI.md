@@ -11,7 +11,7 @@ Create  self-signed:
 > cd /etc/hbase/conf<br>
 > keytool -genkey -alias hbase -keyalg RSA -keysize 1024 -keystore keystore-ui.jks<br>
 > chown hbase:hadoop keystore-ui.jks<br>
-> chmod 440 keystore-ui.jks<br>
+> chmod 400 keystore-ui.jks<br>
 
 Make sure that password is correct.<br>
 > keytool -list -keystore  keystore-ui.jks<br>
