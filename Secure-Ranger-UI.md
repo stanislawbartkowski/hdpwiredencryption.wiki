@@ -151,6 +151,7 @@ Create Ranger HDFS truststore, import Ranger Admin certificate.
 > chown hdfs:hdfs ranger-plugin-truststore.jks <br>
 <br>
 Export Ranger HDFS plugin certificate.<br>
+
 > keytool -export -keystore ranger-plugin-keystore.jks -alias rangerHdfsAgent -file ranger-hdfsAgent-trust.cer<br>
 
 Move certificate to Ranger Admin node.
