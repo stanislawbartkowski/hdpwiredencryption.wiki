@@ -186,7 +186,11 @@ HDFS->Configs->Advance->Advanced ranger-hdfs-policymgr-ssl
 
 Restart HDFS
 
-## 
+## Finalize
+
+The last stage is to apply Ranger HDFS plugin certificate in Rnager Policy Manager UI. Log on as ranger main user and go to Access Manager->Resource Based Policies -> HDFS. Provide CN of the Ranger Plugin certificate as the value for *Common Name for Certificate*, here *rangerplugin*.
+
+
 
 
 
