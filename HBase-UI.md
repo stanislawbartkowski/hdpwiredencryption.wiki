@@ -43,3 +43,62 @@ Restart HBase
 # Test
 Launch UI related to HBase and make sure that it opens as secure HTTP.
 
+# Ranger HBase Plugin for SSL
+
+## Create keystores
+
+Very similar steps like HDFS plugin by tailored for HBase
+
+https://github.com/stanislawbartkowski/hdpwiredencryption/wiki/SSL-Ranger-UI-HDFS-Ranger-Plugin#hdfs-ranger-plugin
+
+On HBase Master node, prepare Ranger plugin keystore
+> cd /etc/hbase/conf<br>
+
+Important: keep in mind CN name, do not use FQDN host name, the CN name should be different then all other plugins CN names.
+
+
+> keytool -genkey -keyalg RSA -alias rangerHBaseAgent -keystore ranger-plugin-keystore.jks -validity 360 -keysize 2048<br>
+```
+Enter keystore password:  
+What is your first and last name?
+  [Unknown]:  rangerhbaseplugin
+What is the name of your organizational unit?
+  [Unknown]:  AA
+What is the name of your organization?
+  [Unknown]:  BB
+
+```
+Create HBase Ranger plugin truststore, import Ranger Admin certificate<br>
+> keytool -import -file /root/ranger-admin-trust.cer -alias rangeradmintrust -keystore ranger-plugin-truststore.jks
+
+Secure stores<br>
+> chown hbase: *.jks<br>
+> chmod 400 *jks<br>
+
+Distribute both keystores to all nodes where HBase Region servers are installed. Pay attention to assign proper owner and modes after copying is completed, can be lost by *scp* command.
+
+Export HBase plugin certificate<br>
+> keytool -export -keystore ranger-plugin-keystore.jks -alias rangerHBaseAgent -file ranger-hbaseAgent-trust.cer<br>
+
+On Ranger Admin node, import certificate into Ranger Admin trustore, use a different alias name.
+
+> keytool -import -file /root/ranger-hbaseAgent-trust.cer -alias rangerHBaseAgentTrust -keystore ranger-admin-truststore.jks<br>
+> cd /etc/ranger/admin/conf<br>
+
+## Configure HBase Ranger plugin
+
+HBase->Configs->Advanced->Advanced ranger-hbase-policymgr-ssl
+| Property | Sample value |
+| ----- | ------------ |
+| xasecure.policymgr.clientssl.keystore | /etc/hbase/conf/ranger-plugin-keystore.jks |
+| xasecure.policymgr.clientssl.keystore.password | secret |
+| xasecure.policymgr.clientssl.truststore | /etc/hbase/conf/ranger-plugin-truststore.jks |
+| xasecure.policymgr.clientssl.truststore.password | secret |
+
+Restart HBase and Ranger
+
+Ranger Admin UI-> Access Manager -> <cluster_name>_hbase <br>
+Provide DN of Ranger HBase plugin certificate to *Common Name for Certificate* field.
+
+
+
