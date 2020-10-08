@@ -197,6 +197,7 @@ The last stage is to apply Ranger HDFS plugin certificate in Rnager Policy Manag
 Audit->Plugin Status<br>
 There should be a fresh entry with HTTP Respons Code 200
 
+![](https://github.com/stanislawbartkowski/hdpwiredencryption/blob/master/images/Zrzut%20ekranu%20z%202020-10-08%2019-42-00.png)
 
 
 
