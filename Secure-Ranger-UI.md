@@ -190,6 +190,9 @@ Restart HDFS
 
 The last stage is to apply Ranger HDFS plugin certificate in Rnager Policy Manager UI. Log on as ranger main user and go to Access Manager->Resource Based Policies -> HDFS. Provide CN of the Ranger Plugin certificate as the value for *Common Name for Certificate*, here *rangerplugin*.
 
+![](https://github.com/stanislawbartkowski/hdpwiredencryption/blob/master/images/Zrzut%20ekranu%20z%202020-10-08%2019-32-29.png)
+
+
 
 
 
