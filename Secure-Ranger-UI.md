@@ -7,6 +7,10 @@ Self-signed certificates.
 
 https://docs.cloudera.com/HDPDocuments/HDP3/HDP-3.1.5/configuring-wire-encryption/content/configuring_ambari_ranger_ssl_using_a_self_signed_certificate_configuring_ranger_admin.html
 
+Very informative YouTube video.<br>
+
+https://www.youtube.com/watch?v=g6m-LII4zjE&feature=emb_title
+
 Several practical steps
 
 # Preparation
