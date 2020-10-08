@@ -177,7 +177,7 @@ Restart Ranger service<br>
 
 ## Configure HDFS Ranger Plugin 
 
-HDFS->Configs->Advance->Advanced ranger-hdfs-policymgr-ssl 
+HDFS->Configs->Advanced->Advanced ranger-hdfs-policymgr-ssl 
 
 | Property | Sample value |
 | ------ | ----- |
