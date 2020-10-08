@@ -63,7 +63,7 @@ Ranger->Configs->Advanced<br>
 | ------------- | ------------- | ----------- |
 | HTTP enabled  | Disable HTTP, HTTPS only | Off
 | External URL | HTTPS URL | https://hdm2.sb.com:6182
-| ranger.https.attrib.keystore.file | Keystore location | /etc/security/serverKeys/keystore.jks 
+| ranger.https.attrib.keystore.file | Keystore location | /etc/ranger/admin/conf/ranger-admin-keystore.jks
 | ranger.service.https.attrib.keystore.pass | Keystore password | secret
 | ranger.service.https.attrib.keystore.keyalias | Keystore alias | server
 | ranger.service.https.attrib.ssl.enabled | SSL enable | On
