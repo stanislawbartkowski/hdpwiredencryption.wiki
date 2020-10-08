@@ -87,14 +87,14 @@ Ranger->Configs->Advanced ranger-ugsync-site
 
 | Parameter   | Description | Sample value
 | ------------- | ------------- | ----------- |
-| ranger.usersync.truststore.file | Ranger UserSync truststore | /etc/security/serverKeys/truststore.jks
+| ranger.usersync.truststore.file | Ranger UserSync truststore | /etc/ranger/usersync/conf/truststore-usersync.jks
 | ranger.usersync.truststore.password | UserSync truststore password| secret
 
 Ranger->Configs->Advanced ranger-tagsync-policymgr-ssl
 
 | Parameter   | Description | Sample value
 | ------------- | ------------- | ----------- |
-| xasecure.policymgr.clientssl.truststore | Ranger TagSync truststore | /etc/security/serverKeys/truststore.jks
+| xasecure.policymgr.clientssl.truststore | Ranger TagSync truststore | /etc/ranger/tagsync/conf/truststore-tagsync.jks
 | xasecure.policymgr.clientssl.truststore.password | TagSync truststore password| secret
 
 Restart Ranger component
