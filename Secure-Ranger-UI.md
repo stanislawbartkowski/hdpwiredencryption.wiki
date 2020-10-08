@@ -117,11 +117,80 @@ Launch Ranger UI console. Pat attention that it is accessed using a secure conne
 
 # HDFS Ranger Plugin
 
-## Prepare Ranger Admin truststore
+## Prepare Ranger HDF plugin keystore and truststore
 
-Export certificate
+On Ranger Admin node, export certificate:<br>
+
 > cd /etc/ranger/admin/conf<br>
 > keytool -export -keystore ranger-admin-keystore.jks -alias rangeradmin -file ranger-admin-trust.cer<br>
+
+Move certificate to Namenode machine where Ranger HDFS plugin is installed
+
+On Namenode/Ranger HDFS plugin machine.<br>
+
+Create CA certified keystore or self-signed certificate. Very important: do not use FQDN machine name as CN in the certificate.
+
+> keytool -genkey -keyalg RSA -alias rangerHdfsAgent -keystore ranger-plugin-keystore.jks -validity 360 -keysize 2048<br>
+
+Mind *CN/What is your first and last name?* property, the name should be unique across all Ranger plugins.
+```
+Enter keystore password:  
+Re-enter new password: 
+What is your first and last name?
+  [Unknown]:  hdfsrangerplugin
+What is the name of your organizational unit?
+...
+```
+> chown hdfs:hdfs ranger-plugin-keystore.jks<br>
+> chmod 400 ranger-plugin-keystore.jks <br>
+
+Create Ranger HDFS truststore, import Ranger Admin certificate.
+> keytool -import -file /root/ranger-admin-trust.cer -alias rangeradmintrust -keystore ranger-plugin-truststore.jks <br>
+> chmod 400 ranger-plugin-truststore.jks <br>
+> chown hdfs:hdfs ranger-plugin-truststore.jks <br>
+<br>
+Export Ranger HDFS plugin certificate.<br>
+> keytool -export -keystore ranger-plugin-keystore.jks -alias rangerHdfsAgent -file ranger-hdfsAgent-trust.cer<br>
+
+Move certificate to Ranger Admin node.
+
+## Create Ranger Admin truststore
+
+On Ranger Admin node.
+
+> cd /etc/ranger/admin/conf<br>
+> keytool -import -file /root/ranger-hdfsAgent-trust.cer -alias rangerHdfsAgentTrust -keystore ranger-admin-truststore.jks<br>
+> chmod 400 ranger-admin-truststore.jks<br>
+> chown chown ranger:ranger ranger-admin-truststore.jks<br>
+
+## Make Ranger Admin aware of truststore
+
+> vi /usr/hdp/3.1.5.0-152/ranger-admin/ews/ranger-admin-services.sh<br>
+
+```
+JAVA_OPTS=" ${JAVA_OPTS} -Djavax.net.ssl.trustStore=/etc/ranger/admin/conf/ranger-admin-truststore.jks -Djavax.net.ssl.trustStorePassword=secret"
+```
+
+## Configure HDFS Ranger Plugin 
+
+HDFS->Configs->Advance->Advanced ranger-hdfs-policymgr-ssl 
+
+| Property | Sample value |
+| ------ | ----- |
+| xasecure.policymgr.clientssl.keystore | /etc/hadoop/conf/ranger-plugin-keystore.jks
+| xasecure.policymgr.clientssl.keystore.password | secret
+| xasecure.policymgr.clientssl.truststore | /etc/hadoop/conf/ranger-plugin-truststore.jks
+| xasecure.policymgr.clientssl.truststore.password | secret
+
+
+
+
+
+
+
+
+
+
 
 
 
