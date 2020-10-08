@@ -9,9 +9,9 @@ https://docs.cloudera.com/HDPDocuments/HDP3/HDP-3.1.5/configuring-wire-encryptio
 Create keystore using certificates obtained from CA or make self-signed certificate. The trustore should be located on the node hosting OOzie server.
 
 >/etc/oozie/conf<br>
->keytool -genkey -alias hbase -keyalg RSA -keysize 1024 -keystore truststore-ui.jks<br>
->chown oozie:hadoop truststore-ui.jks<br>
->chmod 440 truststore-ui.jks
+>keytool -genkey -alias hbase -keyalg RSA -keysize 1024 -keystore keystore-ui.jks<br>
+>chown oozie:hadoop keystore-ui.jks<br>
+>chmod 440 keystore-ui.jks
 
 Verify that password is valid.<br>
 >  keytool -list -keystore keystore-ui.jks 
