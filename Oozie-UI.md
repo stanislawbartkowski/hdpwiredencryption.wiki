@@ -29,7 +29,7 @@ Certificate fingerprint (SHA1): 9E:01:C8:73:41:17:6E:7E:50:E9:CE:CB:F8:CA:23:03:
 
 Important: Oozie server should be stopped.
 
->oozie -c "/usr/hdp/current/oozie-server/bin/oozie-setup.sh prepare-war -secure<br>
+>/usr/hdp/current/oozie-server/bin/oozie-setup.sh prepare-war -secure<br>
 
 # Configure
 Ambari->Oozie->Configs->Advanced<br>
