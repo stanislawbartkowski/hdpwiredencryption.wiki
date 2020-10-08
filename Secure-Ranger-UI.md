@@ -38,16 +38,25 @@ server, 2020-10-05, trustedCertEntry,
 Certificate fingerprint (SHA1): A9:EE:70:29:30:4B:62:27:64:90:F2:1E:A5:C0:08:93:73:BC:AC:32
 ```
 
-Also, prepare truststore for Ranger UserSync component. UserSync truststore should be created on the node where UserSync is running, it is usually a different node then Ranger Admin UI. The certificate in trustore should match certificate key in Ranger Admin keystore.
+Also, prepare truststore (not necessary keystore) for Ranger UserSync component. UserSync truststore should be created on the node where UserSync is running, it is usually a different node then Ranger Admin UI. The certificate in trustore should match certificate key in Ranger Admin keystore.
 
 https://docs.cloudera.com/HDPDocuments/HDP3/HDP-3.1.5/configuring-wire-encryption/content/configuring_ambari_ranger_ssl_using_public_ca_certificates_configuring_ranger_usersync.html
 
+On the machine where Ranger Admin is running, export Ranger Admin certificate
+> keytool -export -keystore /etc/ranger/admin/conf/ranger-admin-keystore.jks -alias rangeradmin -file ranger-admin-trust.cer<br>
+
+Move the certificate to the machine where UserSync component is running. On the UserSync machine:
+> cd /etc/ranger/usersync/conf/<br>
+> keytool -import -file ranger-admin-trust.cer -alias rangeradmintrust -keystore truststore-usersync.jks<br>
+> chown ranger:ranger truststore-usersync.jks <br>
+> chmod 400 truststore-usersync.jks<br>
+
 | Parameter | Sample value |
 | ------------- | ------------- |
-| Ranger UserSync truststore | /etc/security/serverKeys/truststore.jks 
+| Ranger UserSync truststore | /etc/ranger/usersync/conf/truststore-usersync.jks
 | Ranger UserSync password | secret
 
-The same for Ranger TagSync component
+The same for Ranger TagSync component. Move the 
 
 | Parameter | Sample value |
 | ------------- | ------------- |
