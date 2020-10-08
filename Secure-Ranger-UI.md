@@ -51,7 +51,7 @@ Also, prepare truststore (not necessary keystore) for Ranger UserSync component.
 https://docs.cloudera.com/HDPDocuments/HDP3/HDP-3.1.5/configuring-wire-encryption/content/configuring_ambari_ranger_ssl_using_public_ca_certificates_configuring_ranger_usersync.html
 
 On the machine where Ranger Admin is running, export Ranger Admin certificate
-> keytool -export -keystore /etc/ranger/admin/conf/ranger-admin-keystore.jks -alias rangeradmin -file ranger-admin-trust.cer<br>
+> keytool -export -keystore /etc/ranger/admin/conf/ranger-admin-keystore.jks -alias server -file ranger-admin-trust.cer<br>
 
 Move the certificate to the machine where UserSync component is running. On the UserSync machine:
 > cd /etc/ranger/usersync/conf/<br>
