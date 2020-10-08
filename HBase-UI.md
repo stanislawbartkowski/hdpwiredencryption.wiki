@@ -100,5 +100,14 @@ Restart HBase and Ranger
 Ranger Admin UI-> Access Manager -> <cluster_name>_hbase <br>
 Provide DN of Ranger HBase plugin certificate to *Common Name for Certificate* field.
 
+![](https://github.com/stanislawbartkowski/hdpwiredencryption/blob/master/images/Zrzut%20ekranu%20z%202020-10-08%2023-50-52.png)
+
+# Verify
+
+Audit-> Plugins <br>
+
+<cluster>_hbase should declare *HTTP Response Code* 200 with fresh date.
+
+![](https://github.com/stanislawbartkowski/hdpwiredencryption/blob/master/images/Zrzut%20ekranu%20z%202020-10-08%2023-54-23.png)
 
 
