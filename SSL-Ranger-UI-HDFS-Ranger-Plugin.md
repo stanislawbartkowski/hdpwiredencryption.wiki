@@ -11,6 +11,10 @@ Very informative YouTube video.<br>
 
 https://www.youtube.com/watch?v=g6m-LII4zjE&feature=emb_title
 
+More details about particular components<br>
+
+https://github.com/stanislawbartkowski/hdpwiredencryption/wiki
+
 Several practical steps
 
 # Preparation
