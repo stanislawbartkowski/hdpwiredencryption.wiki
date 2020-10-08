@@ -11,7 +11,7 @@ Several practical steps
 
 # Preparation
 
-Create Ranger Admin keystore using CA certificates or self-signed certificates. Collect the configuration data.
+On Ranger Admin node, create Ranger Admin keystore using CA certificates or self-signed certificates. Collect the configuration data.
 
 Self-signed certificates<br>
 > cd /etc/ranger/admin/conf<br>
