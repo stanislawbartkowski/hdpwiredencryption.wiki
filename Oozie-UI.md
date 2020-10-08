@@ -10,7 +10,7 @@ Create keystore using certificates obtained from CA or make self-signed certific
 
 >/etc/oozie/conf<br>
 >keytool -genkey -alias hbase -keyalg RSA -keysize 1024 -keystore truststore-ui.jks<br>
->chown oozie:hadoop truststore-ui.jks
+>chown oozie:hadoop truststore-ui.jks<br>
 >chmod 440 truststore-ui.jks
 
 Verify that password is valid.<br>
