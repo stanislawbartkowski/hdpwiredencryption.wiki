@@ -115,6 +115,16 @@ Restart Ranger component
 
 Launch Ranger UI console. Pat attention that it is accessed using a secure connection.
 
+# HDFS Ranger Plugin
+
+## Prepare Ranger Admin truststore
+
+Export certificate
+> cd /etc/ranger/admin/conf<br>
+> keytool -export -keystore ranger-admin-keystore.jks -alias rangeradmin -file ranger-admin-trust.cer<br>
+
+
+
 
 
 
