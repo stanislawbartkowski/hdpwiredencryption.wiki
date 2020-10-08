@@ -163,7 +163,7 @@ On Ranger Admin node.
 > cd /etc/ranger/admin/conf<br>
 > keytool -import -file /root/ranger-hdfsAgent-trust.cer -alias rangerHdfsAgentTrust -keystore ranger-admin-truststore.jks<br>
 > chmod 400 ranger-admin-truststore.jks<br>
-> chown chown ranger:ranger ranger-admin-truststore.jks<br>
+> chown ranger:ranger ranger-admin-truststore.jks<br>
 
 ## Make Ranger Admin aware of truststore
 
