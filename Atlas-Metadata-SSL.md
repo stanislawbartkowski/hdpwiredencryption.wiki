@@ -50,15 +50,13 @@ Atlas->Configs->Advanced->Advanced ranger-stlas-policymgr-ssl
 
 Restart Atlas and Ranger
 
-Ranger Admin UI-> Access Manager -> <cluster_name>_hbase <br>
-Provide DN of Ranger HBase plugin certificate to *Common Name for Certificate* field.
-
-![](https://github.com/stanislawbartkowski/hdpwiredencryption/blob/master/images/Zrzut%20ekranu%20z%202020-10-08%2023-50-52.png)
+Ranger Admin UI-> Access Manager -> <cluster_name>_atlas <br>
+Provide DN of Ranger Atlas Plugin certificate to *Common Name for Certificate* field.
+![](https://github.com/stanislawbartkowski/hdpwiredencryption/blob/master/images/Zrzut%20ekranu%20z%202020-10-09%2012-52-04.png)
 
 # Verify
 
 Audit-> Plugins <br>
 
-<cluster>_hbase should declare *HTTP Response Code* 200 with fresh date.
+\<cluster>_atlas should declare *HTTP Response Code* 200 with fresh date.
 
-![](https://github.com/stanislawbartkowski/hdpwiredencryption/blob/master/images/Zrzut%20ekranu%20z%202020-10-08%2023-54-23.png)
