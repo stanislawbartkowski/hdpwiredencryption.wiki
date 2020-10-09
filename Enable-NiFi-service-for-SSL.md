@@ -43,6 +43,7 @@ On Ranger Admin node, import certificate into Ranger Admin trustore, use a diffe
 Nifi->Configs->Advanced->Advanced ranger-nifi-policymgr-ssl
 | Property | Sample value |
 | ----- | ------------ |
+| owner.for.certificate | rangernifiplugin  (DN of the certificate)
 | xasecure.policymgr.clientssl.keystore | /etc/nifi/conf/ranger-plugin-keystore.jks  |
 | xasecure.policymgr.clientssl.keystore.password | secret |
 | xasecure.policymgr.clientssl.truststore | /etc/nifi/conf/ranger-plugin-truststore.jks |
