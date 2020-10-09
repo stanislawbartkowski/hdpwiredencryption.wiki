@@ -1,12 +1,12 @@
 # Enable Knox Ranger Plugin for SSL
 
-Very similar steps like HDFS plugin by tailored for Hive component
+Very similar steps like HDFS plugin by tailored for Knox Gateway
 
 https://github.com/stanislawbartkowski/hdpwiredencryption/wiki/SSL-Ranger-UI-HDFS-Ranger-Plugin#hdfs-ranger-plugin
 
 ## Create keystores
 
-On Knox node, prepare Ranger plugin keystore.
+On Knox Gateway node, prepare Ranger plugin keystore.
 
 > cd /etc/knox/conf/<br>
 
