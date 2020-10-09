@@ -41,9 +41,9 @@ On Ranger Admin node, import certificate into Ranger Admin trustore, use a diffe
 > cd /etc/ranger/admin/conf<br>
 > keytool -import -file /root/ranger-yarnAgent-trust.cer -alias rangerYarnAgentTrust -keystore ranger-admin-truststore.jks<br>
 
-## Configure Atlas Ranger Plugin
+## Configure Yarn Ranger Plugin
 
-Hive->Configs->Advanced->Advanced ranger-stlas-policymgr-ssl
+Yarn->Configs->Advanced->Advanced ranger-stlas-policymgr-ssl
 | Property | Sample value |
 | ----- | ------------ |
 | xasecure.policymgr.clientssl.keystore | /etc/hadoop/conf/yarnssl/ranger-plugin-keystore.jks  |
@@ -51,14 +51,14 @@ Hive->Configs->Advanced->Advanced ranger-stlas-policymgr-ssl
 | xasecure.policymgr.clientssl.truststore | /etc/hadoop/conf/yarnssl/ranger-plugin-truststore.jks |
 | xasecure.policymgr.clientssl.truststore.password | secret |
 
-Restart Hive and Ranger
+Restart Yarn and Ranger
 
-Ranger Admin UI-> Access Manager -> <cluster_name>_hive <br>
+Ranger Admin UI-> Access Manager -> <cluster_name>_yarn <br>
 Provide DN of Ranger Atlas Plugin certificate to *Common Name for Certificate* field.
 
 # Verify
 
 Audit-> Plugins <br>
 
-\<cluster>_hive should declare *HTTP Response Code* 200 with fresh date.
+\<cluster>_yarn should declare *HTTP Response Code* 200 with fresh date.
 
