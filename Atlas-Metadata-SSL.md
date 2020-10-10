@@ -1,3 +1,60 @@
+# Enable Atlas UI for SSL
+
+https://docs.cloudera.com/HDPDocuments/HDP3/HDP-3.1.5/configuring-wire-encryption/content/configuring_apache_atlas_ssl.html
+
+## Create keystore and truststore
+
+On Atlase Metadata node, create keystore using CA-signed certificates or prepare self-signed certificates.
+
+> cd /etc/atlas/conf<br>
+> keytool -genkey -alias cert -keystore atlas-keystore-ui.jks -validity 360 <br>
+
+Create trustore.
+> keytool -export -keystore  atlas-keystore-ui.jks  -alias cert  -file atlas.cer<br>
+> keytool -import -file atlas.cer -alias cert -keystore atlas-truststore-ui.jks<br>
+
+> chown atlas: *jks<br>
+> chmod 400 *jks<br>
+
+## Create *jceks*
+
+Next step is to create *jceks* file containing encrypted password protecting access to keystore and trustore.<br>
+
+As "credential provider" use *jceks://file/etc/atlas/conf/atlas-ssl.jceks*<br>
+
+> /usr/hdp/current/atlas-server/bin/./cputil.py<br>
+```
+Please enter the full path to the credential provider: jceks://file/etc/atlas/conf/atlas-ssl.jceks
+0    [main] WARN  org.apache.hadoop.util.NativeCodeLoader  - Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+Please enter the password value for keystore.password:<keypass>
+Please enter the password value for keystore.password again:<keypass>
+```
+> chown atlas: /etc/atlas/conf/atlas-ssl.jceks<br>
+> chmod 400 /etc/atlas/conf/atlas-ssl.jceks<br>
+
+## Configure Atlas for SSL
+
+Ambari->Atlas->Configs->Advanced
+
+*Advanced application-properties*
+| Property | Value |
+| ------- | ------ |
+| atlas.enableTLS | true |
+
+*Custom application-properties > Add Property*
+
+| Property | Value |
+| ----- | ----- |
+| keystore.file | /etc/atlas/conf/atlas-keystore-ui.jks |
+| truststore.file | /etc/atlas/conf/atlas-truststore-ui.jks`|
+| client.auth.enabled | true
+| cert.stores.credential.provider.path | jceks://file/etc/atlas/conf/atlas-ssl.jceks
+| atlas.ssl.exclude.cipher.suites | .*NULL.*, .*RC4.*, .*MD5.*, .*DES.*, .*DSS.*
+
+Verify also that *atlas.rest.address* property is defined as secure HTTP. https://\<host name\>:21443
+
+Restart Atlas Metadata service.
+
 # Enable Atlas Ranger Plugin for SSL
 
 Very similar steps like HDFS plugin by tailored for Atlas Metadata component
