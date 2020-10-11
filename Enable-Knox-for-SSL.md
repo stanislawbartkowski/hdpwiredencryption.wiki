@@ -1,6 +1,6 @@
 # Enable Knox Ranger Plugin for SSL
 
-Very similar steps like HDFS plugin by tailored for Knox Gateway
+Very similar steps like HDFS plugin only tailored for Knox Gateway
 
 https://github.com/stanislawbartkowski/hdpwiredencryption/wiki/SSL-Ranger-UI-HDFS-Ranger-Plugin#hdfs-ranger-plugin
 
