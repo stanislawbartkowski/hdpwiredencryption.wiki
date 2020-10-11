@@ -58,7 +58,7 @@ Restart Atlas Metadata service.
 
 # Enable Atlas Ranger Plugin for SSL
 
-Very similar steps like HDFS plugin by tailored for Atlas Metadata component
+Very similar steps like HDFS plugin only tailored for Atlas Metadata component
 
 https://github.com/stanislawbartkowski/hdpwiredencryption/wiki/SSL-Ranger-UI-HDFS-Ranger-Plugin#hdfs-ranger-plugin
 
