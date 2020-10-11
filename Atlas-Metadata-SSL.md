@@ -9,7 +9,8 @@ On Atlase Metadata node, create keystore using CA-signed certificates or prepare
 > cd /etc/atlas/conf<br>
 > keytool -genkey -alias cert -keystore atlas-keystore-ui.jks -validity 360 <br>
 
-Create trustore.
+Create trustore. If client authentication is set to false then keystore can be used as truststore also.
+
 > keytool -export -keystore  atlas-keystore-ui.jks  -alias cert  -file atlas.cer<br>
 > keytool -import -file atlas.cer -alias cert -keystore atlas-truststore-ui.jks<br>
 
