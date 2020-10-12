@@ -27,3 +27,11 @@ Custom storm-site
 | ui.https.keystore.path | /etc/storm/conf/keystore-ui.jks
 | ui.https.keystore.type | jks
 | ui.https.port | 8740
+
+Restart Storm Service
+
+# Verify
+
+Open Storm UI, pay attention that it is using secure HTTP.
+
+https://\<Storm monitor host\>:8740/index.html
