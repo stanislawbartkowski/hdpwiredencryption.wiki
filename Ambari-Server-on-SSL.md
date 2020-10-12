@@ -30,6 +30,8 @@ Use this command to check the port availability:
 
 >netstat -anp  | grep 8443
 
+Configure Ambari Server
+
 > ambari-server setup-security<br>
 ```
 Using python  /usr/bin/python
