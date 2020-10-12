@@ -14,3 +14,16 @@ Make keystore secure:
 > chown storm: keystore-ui.jks<br>
 > chmod 400 keystore-ui.jks
 
+# Configure Stom
+
+Ambari->Storm->Configs->Advanced<br>
+
+Custom storm-site
+
+| Parameter | Sample value |
+| ---------- | ----------- |
+| ui.https.key.password | secret
+| ui.https.keystore.password | secret
+| ui.https.keystore.path | /etc/storm/conf/keystore-ui.jks
+| ui.https.keystore.type | jks
+| ui.https.port | 8740
