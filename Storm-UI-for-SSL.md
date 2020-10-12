@@ -34,4 +34,4 @@ Restart Storm Service
 
 Open Storm UI, pay attention that it is using secure HTTP.
 
-https://\<Storm monitor host\>:8740/index.html
+https://\<Storm UI host\>:8740/index.html
