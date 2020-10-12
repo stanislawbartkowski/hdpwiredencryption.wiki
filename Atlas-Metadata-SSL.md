@@ -23,7 +23,7 @@ Next step is to create *jceks* file containing encrypted password protecting acc
 
 As "credential provider" use *jceks://file/etc/atlas/conf/atlas-ssl.jceks*<br>
 
-> /usr/hdp/current/atlas-server/bin/./cputil.py<br>
+> /usr/hdp/current/atlas-server/bin/cputil.py<br>
 ```
 Please enter the full path to the credential provider: jceks://file/etc/atlas/conf/atlas-ssl.jceks
 0    [main] WARN  org.apache.hadoop.util.NativeCodeLoader  - Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
