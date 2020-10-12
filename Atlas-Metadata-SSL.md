@@ -53,7 +53,7 @@ Ambari->Atlas->Configs->Advanced
 | Property | Value |
 | ----- | ----- |
 | keystore.file | /etc/atlas/conf/atlas-keystore-ui.jks |
-| truststore.file | /etc/atlas/conf/atlas-truststore-ui.jks`|
+| truststore.file | /etc/atlas/conf/atlas-truststore-ui.jks|
 | client.auth.enabled | true
 | cert.stores.credential.provider.path | jceks://file/etc/atlas/conf/atlas-ssl.jceks
 | atlas.ssl.exclude.cipher.suites | .*NULL.*, .*RC4.*, .*MD5.*, .*DES.*, .*DSS.*
