@@ -24,7 +24,7 @@ Export certificate chain in PEM format.
 * Certificate path: /etc/ambari-server/conf/cert.crt<br>
 * Private key path: /etc/ambari-server/conf/cert.key<br>
 
-The default secure port is 8443. Make sure that the port is not occupied by another service. For instance: Knox Gateway is also using 8443 port. If it is the case, use different port.
+The default secure port is 8443. Make sure that the port is not occupied by another service. For instance: Knox Gateway is also using 8443 port. If it is the case, use a different port.
 
 > ambari-server setup-security<br>
 ```
