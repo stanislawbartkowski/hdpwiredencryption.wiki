@@ -6,7 +6,8 @@ https://docs.cloudera.com/HDPDocuments/HDP3/HDP-3.1.5/configuring-wire-encryptio
 
 # Prepare HBase UI keystore
 
-The secure keystore can be created as self-signed or CA Certificate. The keystore should be created on HBase node. in case of HA enabled, the same copy of trustore should be located on both nodes at the same directory. <br>
+The secure keystore can be created as self-signed or CA Certificate. The keystore should be created on HBase Mastger node. In case of HA enabled, the same copy of keystore and trustore should be located on both nodes at the same directory. <br>
+
 Create  self-signed:
 > cd /etc/hbase/conf<br>
 > keytool -genkey -alias hbase -keyalg RSA -keysize 1024 -keystore keystore-ui.jks<br>
