@@ -52,5 +52,8 @@ NOTE: Restart Ambari Server to apply changes ("ambari-server restart|stop+start"
 
 Restart Ambari Server.
 
+# Verify
+
+Open Ambari Server Console on a secure port: https://<ambari host>:8443
 
 
