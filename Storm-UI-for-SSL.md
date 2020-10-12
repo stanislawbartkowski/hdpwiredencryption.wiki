@@ -4,7 +4,7 @@ https://community.cloudera.com/t5/Community-Articles/How-to-enable-SSL-for-Storm
 
 ## Prepare keystore
 
-You can create CA-signed certificate and self-signed certificate.
+You can create CA-signed certificate or self-signed certificate.
 
 >cd /etc/storm/conf<br>
 > keytool -genkey -alias hbase -keyalg RSA -keysize 1024 -keystore keystore-ui.jks
