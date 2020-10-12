@@ -26,6 +26,10 @@ Export certificate chain in PEM format.
 
 The default secure port is 8443. Make sure that the port is not occupied by another service. For instance: Knox Gateway is also using 8443 port. If it is the case, use a different port.
 
+Use this command to check the port availability:
+
+>netstat -anp  | grep 8443
+
 > ambari-server setup-security<br>
 ```
 Using python  /usr/bin/python
