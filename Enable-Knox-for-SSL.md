@@ -12,7 +12,7 @@ https://www.ibm.com/support/pages/ibm-biginsights-how-update-knox-master-secret-
 * Stop Knox Gateway service
 * Clean */usr/hdp/current/knox-server/data/security/keystores* directory
 * Run */usr/hdp/3.1.5.0-152/knox/bin/knoxcli.sh create-master --force* command to set up new "Knox Master Secret" password
-* Recreate CA-signed keystore */usr/hdp/current/knox-server/data/security/keystores/gateway.jks* using new "Knox Master Secret* password and alias *gateway-identity*
+* Recreate CA-signed keystore */usr/hdp/current/knox-server/data/security/keystores/gateway.jks* using new "Knox Master Secret" password and alias *gateway-identity*
 * Secure all keystores in */usr/hdp/current/knox-server/data/security/keystores*, *chmod 440 /usr/hdp/current/knox-server/data/security/keystores/\** and *chown knox: /usr/hdp/current/knox-server/data/security/keystores/\**
 * Start Knox Gateway service
 
