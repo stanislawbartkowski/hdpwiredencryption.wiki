@@ -14,7 +14,7 @@ Make keystore secure:
 > chown storm: keystore-ui.jks<br>
 > chmod 400 keystore-ui.jks
 
-# Configure Stom
+# Configure Storm
 
 Ambari->Storm->Configs->Advanced<br>
 
