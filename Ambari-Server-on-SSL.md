@@ -54,6 +54,6 @@ Restart Ambari Server.
 
 # Verify
 
-Open Ambari Server Console on a secure port: https://<ambari host>:8443
+Open Ambari Server Console on a secure port: https://\<ambari host\>:8443
 
 
