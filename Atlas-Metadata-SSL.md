@@ -25,6 +25,7 @@ As "credential provider" use *jceks://file/etc/atlas/conf/atlas-ssl.jceks*<br>
 
 
 > /usr/hdp/current/atlas-server/bin/cputil.py<br> 
+
 or
 
 > python2 /usr/hdp/current/atlas-server/bin/cputil.py<br> 
