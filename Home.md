@@ -2,4 +2,14 @@ Welcome to the hdpwiredencryption wiki!
 
 | Component | Link
 | ------------ | -------------- |
-| Zeppelin | https://github.com/stanislawbartkowski/hdpactivedirectory/wiki/Zeppelin#enable-ssltsl-connection |
+| HDFS Ranger Plugin for SSL | https://github.com/stanislawbartkowski/hdpwiredencryption/wiki/SSL-Ranger-UI-HDFS-Ranger-Plugin
+| Zeppelin for SSL | https://github.com/stanislawbartkowski/hdpactivedirectory/wiki/Zeppelin#enable-ssltsl-connection |
+| Ambari Console for SSL | https://github.com/stanislawbartkowski/hdpwiredencryption/wiki/Ambari-Server-on-SSL |
+| Atlas Metadata UI and Ranger Atlas Plugin | https://github.com/stanislawbartkowski/hdpwiredencryption/wiki/Atlas-Metadata-SSL
+| Knox Gateway UI and Ranger Knox Plugin for SSL (not working) | https://github.com/stanislawbartkowski/hdpwiredencryption/wiki/Enable-Knox-for-SSL
+| NiFi Ranger Plugin for SSL (not working) | https://github.com/stanislawbartkowski/hdpwiredencryption/wiki/Enable-NiFi-service-for-SSL
+| Yarn Ranger Plugin for SSL |  https://github.com/stanislawbartkowski/hdpwiredencryption/wiki/Enable-Yarn-for-SSL
+| HBase UI and Ranger Hbase Plugin for SSL | https://github.com/stanislawbartkowski/hdpwiredencryption/wiki/HBase-UI
+| Oozie UI for SSL | https://github.com/stanislawbartkowski/hdpwiredencryption/wiki/Oozie-UI
+| Hive Ranger Plugin for SSL | https://github.com/stanislawbartkowski/hdpwiredencryption/wiki/Secure-Hive-SSL
+| Storm UI for SSL | https://github.com/stanislawbartkowski/hdpwiredencryption/wiki/Storm-UI-for-SSL
