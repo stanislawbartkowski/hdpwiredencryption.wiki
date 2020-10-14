@@ -7,7 +7,7 @@ Use CA-signed certificates or self-signed certificates to create keystore and tr
 Identify the node(s) where SAM component is running. If there is more than one, share the same copy of stores across them in the same location.
 
 > cd /etc/streamline/conf/<br>
-> keytool -genkey -alias hbase -keyalg RSA -keysize 1024 -keystore keystore-ui.jks<br>
+> keytool -genkey -alias cert -keyalg RSA -keysize 1024 -keystore keystore-ui.jks<br>
 
 Create truststore
 
