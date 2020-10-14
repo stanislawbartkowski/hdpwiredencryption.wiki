@@ -13,3 +13,4 @@ Welcome to the hdpwiredencryption wiki!
 | Oozie UI for SSL | https://github.com/stanislawbartkowski/hdpwiredencryption/wiki/Oozie-UI
 | Hive Ranger Plugin for SSL | https://github.com/stanislawbartkowski/hdpwiredencryption/wiki/Secure-Hive-SSL
 | Storm UI for SSL | https://github.com/stanislawbartkowski/hdpwiredencryption/wiki/Storm-UI-for-SSL
+| Streaming Analytics Manager (SAM) UI  | https://github.com/stanislawbartkowski/hdpwiredencryption/wiki/Streamline-Analitycs-SAM-UI-for-SSL
