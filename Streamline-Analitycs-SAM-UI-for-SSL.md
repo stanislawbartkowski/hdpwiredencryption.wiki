@@ -28,11 +28,11 @@ Advanced streamline-ssl-config
 | Property | Value
 | -------- | --------- |
 | KeyStore Password | secret |
-| KeyStore path | /etc/streamline/conf/keystore-ui |
+| KeyStore path | /etc/streamline/conf/keystore-ui.jks |
 | Keystore Type | jks
 | Enable SSL | on
 | TrustStore Password | secret
-| TrustStore path | /etc/streamline/conf/truststore-ui
+| TrustStore path | /etc/streamline/conf/truststore-ui.jks
 | TrustStore Type | jks
 
 Restart Streaming Analytics Service 
