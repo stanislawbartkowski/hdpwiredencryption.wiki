@@ -1,6 +1,6 @@
 # Enable Oozie UI for SSL
 
-Make Oozie UI listening on a secure port is simple and straightforward.
+Making Oozie UI listening on a secure port is simple and straightforward.
 
 https://docs.cloudera.com/HDPDocuments/HDP3/HDP-3.1.5/configuring-wire-encryption/content/enable_ssl_on_oozie.html
 
