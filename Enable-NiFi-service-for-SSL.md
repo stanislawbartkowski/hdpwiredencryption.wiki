@@ -52,7 +52,7 @@ Nifi->Configs->Advanced->Advanced ranger-nifi-policymgr-ssl
 Restart Nifi and Ranger
 
 Ranger Admin UI-> Access Manager -> <cluster_name>_nifi <br>
-Provide DN of Ranger Knox Plugin certificate to *Common Name for Certificate* field.
+Provide DN of Ranger Knox Plugin certificate to *Common Name for Certificate* field (rangernifiplugin).
 
 # Verify
 
