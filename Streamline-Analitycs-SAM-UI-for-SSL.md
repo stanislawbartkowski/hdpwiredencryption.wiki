@@ -35,4 +35,9 @@ Advanced streamline-ssl-config
 | TrustStore path | /etc/streamline/conf/truststore-ui
 | TrustStore Type | jks
 
+Restart Streaming Analytics Service 
+
+# Verify
+
+Launch *SAM UI*. Pay attention that it is opening using secure HTTP.
 
