@@ -11,7 +11,7 @@ Identify the node(s) where SAM component is running. If there is more than one, 
 
 Create truststore
 
-> keytool -export -keystore keystore-ui.jks -alias cert -file cert.cer
+> keytool -export -keystore keystore-ui.jks -alias cert -file cert.cer<br>
 > keytool -import -file cert.cer -alias cert -keystore truststore-ui.jks
 
 Secure key and trust stores.
