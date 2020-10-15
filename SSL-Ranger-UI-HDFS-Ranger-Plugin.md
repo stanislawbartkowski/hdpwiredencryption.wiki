@@ -31,7 +31,7 @@ On Ranger Admin node, create Ranger Admin keystore using CA certificates or self
 
 Self-signed certificates<br>
 > cd /etc/ranger/admin/conf<br>
-> keytool -genkey -keyalg RSA -alias rangeradmin -keystore ranger-admin-keystore.jks -storepass xasecure -validity 360 -keysize 2048<br>
+> keytool -genkey -keyalg RSA -alias rangeradmin -keystore ranger-admin-keystore.jks -validity 360 -keysize 2048<br>
 > chown ranger:ranger ranger-admin-keystore.jks<br>
 > chmod 400 ranger-admin-keystore.jks<br>
 
