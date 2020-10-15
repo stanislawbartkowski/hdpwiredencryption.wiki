@@ -63,14 +63,14 @@ Ambari->NiFi->Configs->Advanced<br>
 Advanced nifi-ambari-ssl-config
 | Property | Description | Sample value
 | ------- | ---------- | ---------- |
-| Initial Admin Identity | The admin user, DN of the client certificate, make sure to preserve all spaces | CN=SB, OU=EE, O=DD, L=CC, ST=BB, C=AA
+| Initial Admin Identity | The admin user, DN of the client certificate, make sure to preserve case and all spaces | CN=SB, OU=EE, O=DD, L=CC, ST=BB, C=AA
 | Enable SSL? | | On
 | Key password | Password of the private key, usually the same as keystore password | 
 | Keystore path | Location of keystore | Default: {{nifi_config_dir}}/keystore.jks
 | Keystore password | Keystore password, if keystore does not exist used for keystore creation | secret
 | Truststore path | Location of truststore | Default: {{nifi_config_dir}}/truststore.jks
 | Truststore password | | secret
-| Node Identities | DN of NiFi node certificate, make sure to preserve all spaces | <property name="Node Identity 1">CN=hdm2.sb.com, OU=NIFI</property>
+| Node Identities | DN of NiFi node certificate, make sure to preserve case and all spaces | <property name="Node Identity 1">CN=hdm2.sb.com, OU=NIFI</property>
 
 Important: any time *Initial Admin Identity* or *Node Identities* is modified, the following procedure should be applied.
 * Stop NiFi service
