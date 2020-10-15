@@ -59,7 +59,6 @@ The client private certificate should be imported into Web browser. The method d
 
 https://docs.cloudera.com/HDPDocuments/HDF3/HDF-3.5.1/nifi-authentication/content/enabling_ssl_with_a_nifi_certificate_authority.html
 
-
 Ambari->NiFi->Configs->Advanced<br>
 Advanced nifi-ambari-ssl-config
 | Property | Description | Sample value
@@ -71,8 +70,18 @@ Advanced nifi-ambari-ssl-config
 | Keystore password | Keystore password, if keystore does not exist, it is used for keystore creation | secret
 | Truststore path | Location of truststore | Default: {{nifi_config_dir}}/truststore.jks
 | Truststore password | | secret
-| Node Identities | DN of NiFi node certificate, make sure to preserver all spaces | <property name="Node Identity 1">CN=hdm2.sb.com, OU=NIFI</property>
+| Node Identities | DN of NiFi node certificate, make sure to preserve all spaces | <property name="Node Identity 1">CN=hdm2.sb.com, OU=NIFI</property>
 
+Important: any time *Initial Admin Identity* or *Node Identities* is modified, the following procedure should be applied.
+* Stop NiFi service
+* Remove the following files:
+> rm  /var/lib/nifi/conf/users.xml<br>
+> rm /var/lib/nifi/conf/authorizations.xml<br
+* Restart NiFi service *users.xml* and *authorizations.xml" files will be recreated reflecting the changes. 
+
+## Verify
+
+Launch NiFi UI on a secure port. The *Initial Admin Identity* will be the initial administrator, further user management can be maintained through NiFi UI panels.
 
 
 # Enable Nifi Ranger Plugin for SSL
