@@ -1,3 +1,79 @@
+# Enable NiFi UI for SSL, Ranger Plugin not active
+
+Activating NiFi UI for SSL requires creating keystore and trustore, configuring NiFi using Ambari Console and defining the admin user. Before configuring, the NiFi service should be stopped.
+
+## Keystore and trustore
+
+The default location for keystore and trustore is */etc/nifi/conf/keystore.jks* and */etc/nifi/conf/truststore.jks*. Before enabling for SSL, the keystore and trustore can be removed and during the NiFi start both keystores will be automatically recreated. *Keystore* as self-signed certificate and *truststore* will contain the certificate of "NIFI CERTIFICATE AUTHORITY" service.
+
+After *keystore* is created, identify the DN of the certificate.
+
+> keytool -list -keystore /etc/nifi/conf/keystore.jks -v
+```
+.......
+Alias name: nifi-key
+Creation date: 2020-10-15
+Entry type: PrivateKeyEntry
+Certificate chain length: 2
+Certificate[1]:
+Owner: CN=hdm2.sb.com, OU=NIFI
+Issuer: CN=hdw2.sb.com, OU=NIFI
+Serial number: 1752cdd7ffc00000000
+Valid from: Thu Oct 15 17:25:15 CEST 2020 until: Sun Oct 15 17:25:15 CEST 2023
+.......
+```
+DN from this example: **CN=hdm2.sb.com, OU=NIFI**. This DN is later used in the configuration, it is case sensitive and be sure to preserve all spaces inside the DN, here the space after the comma (,).
+
+## Prepare client certificate
+
+NiFi UI requires client certificate authentication. Use CA-signed certificate or self-signed certificate.<br>
+Self-signed certificate<br>
+> openssl req -x509 -newkey rsa:4096 -keyout key.pem -out cert.pem -days 365<br>
+> openssl pkcs12 -export -in cert.pem -inkey key.pem -out keystore.p12 -name adminclient<br>
+
+Identify the DN of the certificate.
+> keytool -list -keystore keystore.p12 -alias adminclient -v<br>
+```
+Entry type: PrivateKeyEntry
+Certificate chain length: 1
+Certificate[1]:
+Owner: CN=SB, OU=EE, O=DD, L=CC, ST=BB, C=AA
+Issuer: CN=SB, OU=EE, O=DD, L=CC, ST=BB, C=AA
+```
+DN in this example: **CN=SB, OU=EE, O=DD, L=CC, ST=BB, C=AA**. This DN is later used for configuration, it is case sensitive and be sure to preserve all spaces after commas (,).
+
+## Import client certificate into NiFi truststore.
+
+Move client certificate to NiFi node and import into NiFi truststore.
+
+>cd /etc/nifi/conf<br>
+>keytool -import -file /root/cert.pem -alias adminclient -keystore truststore.jks<br>
+
+Any time the truststore is updated, the NiFi service should be restarted.
+
+## Import client certificate into browser
+
+The client private certificate should be imported into Web browser. The method depends on the browser used. While launching the NiFi UI as secure HTTP, select this certificate for connection.
+
+## Configure SSL
+
+https://docs.cloudera.com/HDPDocuments/HDF3/HDF-3.5.1/nifi-authentication/content/enabling_ssl_with_a_nifi_certificate_authority.html
+
+
+Ambari->NiFi->Configs->Advanced<br>
+Advanced nifi-ambari-ssl-config
+| Property | Description | Sample value
+| Initial Admin Identity | The admin user, DN of the client certificate, make sure to preserve all spaces | CN=SB, OU=EE, O=DD, L=CC, ST=BB, C=AA
+| Enable SSL? | | On
+| Key password | Password of the private key, usually the same as keystore password | 
+| Keystore path | Location of keystore | Default: {{nifi_config_dir}}/keystore.jks
+| Keystore password | Keystore password, if keystore does not exist, it is used for keystore creation | secret
+| Truststore path | Location of truststore | Default: {{nifi_config_dir}}/truststore.jks
+| Truststore password | | secret
+| Node Identities | DN of NiFi node certificate, make sure to preserver all spaces | <property name="Node Identity 1">CN=hdm2.sb.com, OU=NIFI</property>
+
+
+
 # Enable Nifi Ranger Plugin for SSL
 
 Very similar steps like HDFS plugin by tailored for NiFi service
