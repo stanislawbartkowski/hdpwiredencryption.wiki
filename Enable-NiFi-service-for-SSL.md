@@ -4,7 +4,7 @@ Activating NiFi UI for SSL requires creating keystore and trustore, configuring 
 
 ## Keystore and trustore
 
-The default location for keystore and trustore is */etc/nifi/conf/keystore.jks* and */etc/nifi/conf/truststore.jks*. Before enabling for SSL, the keystore and trustore can be removed and during the NiFi start both keystores will be automatically recreated. *Keystore* as self-signed certificate and *truststore* will contain the certificate of "NIFI CERTIFICATE AUTHORITY" service.
+The default location for keystore and trustore is */etc/nifi/conf/keystore.jks* and */etc/nifi/conf/truststore.jks*. Before enabling for SSL, the keystore and trustore can be removed and during the NiFi start, both keystores will be automatically recreated. *Keystore* as self-signed certificate and *truststore* will contain the certificate of "NIFI CERTIFICATE AUTHORITY" service.
 
 After *keystore* is created, identify the DN of the certificate.
 
@@ -26,7 +26,7 @@ DN from this example: **CN=hdm2.sb.com, OU=NIFI**. This DN is later used in the 
 
 ## Prepare client certificate
 
-NiFi UI requires client certificate authentication. Use CA-signed certificate or self-signed certificate.<br>
+NiFi UI requires client certificate authentication. Use the CA-signed certificate or self-signed certificate.<br>
 Self-signed certificate<br>
 > openssl req -x509 -newkey rsa:4096 -keyout key.pem -out cert.pem -days 365<br>
 > openssl pkcs12 -export -in cert.pem -inkey key.pem -out keystore.p12 -name adminclient<br>
@@ -51,7 +51,7 @@ Move client certificate to NiFi node and import into NiFi truststore.
 
 Any time the truststore is updated, the NiFi service should be restarted.
 
-## Import client certificate into browser
+## Import client certificate into the browser
 
 The client private certificate should be imported into Web browser. The method depends on the browser used. While launching the NiFi UI as secure HTTP, select this certificate for connection.
 
@@ -67,7 +67,7 @@ Advanced nifi-ambari-ssl-config
 | Enable SSL? | | On
 | Key password | Password of the private key, usually the same as keystore password | 
 | Keystore path | Location of keystore | Default: {{nifi_config_dir}}/keystore.jks
-| Keystore password | Keystore password, if keystore does not exist, it is used for keystore creation | secret
+| Keystore password | Keystore password, if keystore does not exist used for keystore creation | secret
 | Truststore path | Location of truststore | Default: {{nifi_config_dir}}/truststore.jks
 | Truststore password | | secret
 | Node Identities | DN of NiFi node certificate, make sure to preserve all spaces | <property name="Node Identity 1">CN=hdm2.sb.com, OU=NIFI</property>
@@ -92,7 +92,7 @@ https://github.com/stanislawbartkowski/hdpwiredencryption/wiki/SSL-Ranger-UI-HDF
 
 ## Create keystores
 
-On Nifi node, prepare Ranger plugin keystore. If more than NiFi nodes are used, share the keystors between the nodes.
+On Nifi node, prepare Ranger plugin keystore. If more than NiFi nodes are used, share the keystore between the nodes.
 
 > cd /etc/nifi/conf/<br>
 
@@ -119,7 +119,7 @@ Secure stores<br>
 Export Ranger Plugin certificate<br>
 > keytool -export -keystore ranger-plugin-keystore.jks -alias rangerNifiAgent -file ranger-nifiAgent-trust.cer<br>
 
-On Ranger Admin node, import certificate into Ranger Admin trustore, use a different alias name.
+On Ranger Admin node, import certificate into Ranger Admin truststore, use a different alias name.
 
 > cd /etc/ranger/admin/conf<br>
 > keytool -import -file /root/ranger-nifiAgent-trust.cer -alias rangerNifiAgentTrust -keystore ranger-admin-truststore.jks<br>
