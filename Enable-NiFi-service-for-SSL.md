@@ -63,6 +63,7 @@ https://docs.cloudera.com/HDPDocuments/HDF3/HDF-3.5.1/nifi-authentication/conten
 Ambari->NiFi->Configs->Advanced<br>
 Advanced nifi-ambari-ssl-config
 | Property | Description | Sample value
+| ------- | ---------- | ---------- |
 | Initial Admin Identity | The admin user, DN of the client certificate, make sure to preserve all spaces | CN=SB, OU=EE, O=DD, L=CC, ST=BB, C=AA
 | Enable SSL? | | On
 | Key password | Password of the private key, usually the same as keystore password | 
