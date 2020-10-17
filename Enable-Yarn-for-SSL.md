@@ -43,7 +43,7 @@ On Ranger Admin node, import certificate into Ranger Admin trustore, use a diffe
 
 ## Configure Yarn Ranger Plugin
 
-Yarn->Configs->Advanced->Advanced<<br>
+Yarn->Configs->Advanced->Advanced<br>
 ranger-yarn-policymgr-ssl
 
 | Property | Sample value |
