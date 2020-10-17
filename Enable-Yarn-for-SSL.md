@@ -55,8 +55,12 @@ ranger-yarn-policymgr-ssl
 
 Restart Yarn and Ranger
 
+# Configure Ranger 
+
 Ranger Admin UI-> Access Manager -> <cluster_name>_yarn <br>
-Provide DN of Ranger Atlas Plugin certificate to *Common Name for Certificate* field.
+
+Use DN of Ranger Atlas Plugin certificate (*Common Name for Certificate* 
+Entrer DN of Ranger Atlas Plugin certificate (rangeryarnplugin) to *Common Name for Certificate* property.
 
 # Verify
 
