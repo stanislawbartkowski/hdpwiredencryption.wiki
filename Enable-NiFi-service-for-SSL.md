@@ -92,6 +92,8 @@ Launch NiFi UI on a secure port. The *Initial Admin Identity* will be the initia
 
 # Enable Nifi Ranger Plugin for SSL
 
+**Important:** Although I was able to integrate Ambari and Nifi that way, it didn't seem to make much sense. The user in SSL client authentication is identified through certificate, for example: "CN=SB, OU=EE, O=DD, L=CC, ST=BB, C=AA". In Ambari, the user is identified through user name, for instance, Linux account or AD account and both cannot match each other. Requires further investigation.
+
 Very similar steps like HDFS plugin by tailored for NiFi service
 
 https://github.com/stanislawbartkowski/hdpwiredencryption/wiki/SSL-Ranger-UI-HDFS-Ranger-Plugin#hdfs-ranger-plugin
