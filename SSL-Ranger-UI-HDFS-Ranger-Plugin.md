@@ -194,7 +194,7 @@ Restart HDFS
 
 ## Finalize
 
-The last stage is to apply Ranger HDFS plugin certificate in Rnager Policy Manager UI. Log on as ranger main user and go to Access Manager->Resource Based Policies -> HDFS. Provide CN of the Ranger Plugin certificate as the value for *Common Name for Certificate*, here *rangerplugin*.
+The last stage is to apply Ranger HDFS plugin certificate in Ranger Policy Manager UI. Log on as ranger admin user and go to Access Manager->Resource Based Policies -> HDFS. Provide CN of the Ranger Plugin certificate as the value for *Common Name for Certificate*, here *rangerplugin*.
 
 ![](https://github.com/stanislawbartkowski/hdpwiredencryption/blob/master/images/Zrzut%20ekranu%20z%202020-10-08%2019-32-29.png)
 
@@ -204,6 +204,52 @@ Audit->Plugin Status<br>
 There should be a fresh entry with HTTP Response Code 200
 
 ![](https://github.com/stanislawbartkowski/hdpwiredencryption/blob/master/images/Zrzut%20ekranu%20z%202020-10-08%2019-42-00.png)
+
+## Test
+
+Run a simple test to be sure that Ranger HDFS policy is synchronizing with HDFS
+
+# Step 1, create test directory
+
+As *hdfs* user, create HDFS /datalake directory
+
+> hdfs dfs -mkdir /datalake<br>
+
+> hdfs dfs -ls /<br>
+```
+.........
+drwxr-xr-x   - hdfs   hdfs            0 2020-10-17 19:24 /datalake
+.........
+```
+
+# Step 2, try to copy
+
+As not authorized user, try to copy a file into /datalake directory.
+
+> su - sb<br>
+> echo "Hello world" >t.txt<br>
+>  hdfs dfs -copyFromLocal t.txt /datalake<br>
+```
+copyFromLocal: Permission denied: user=sb, access=WRITE, inode="/datalake":hdfs:hdfs:drwxr-xr-x
+``` 
+
+As expected, the *sb* user is denied
+
+# Step 3, create Ranger policy
+
+![](https://github.com/stanislawbartkowski/hdpwiredencryption/blob/master/images/Zrzut%20ekranu%20z%202020-10-17%2019-36-34.png)
+
+# Step 4, try again
+
+Wait a minute for Ranger and HDFS to synchronize.
+
+> hdfs dfs -copyFromLocal t.txt /datalake<br>
+>  hdfs dfs -cat /datalake/t.txt
+
+```
+Hello world
+
+```
 
 
 
