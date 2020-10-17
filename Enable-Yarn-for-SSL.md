@@ -43,7 +43,9 @@ On Ranger Admin node, import certificate into Ranger Admin trustore, use a diffe
 
 ## Configure Yarn Ranger Plugin
 
-Yarn->Configs->Advanced->Advanced ranger-stlas-policymgr-ssl
+Yarn->Configs->Advanced->Advanced<<br>
+ranger-yarn-policymgr-ssl
+
 | Property | Sample value |
 | ----- | ------------ |
 | xasecure.policymgr.clientssl.keystore | /etc/hadoop/conf/yarnssl/ranger-plugin-keystore.jks  |
