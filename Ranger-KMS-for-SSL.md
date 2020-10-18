@@ -52,13 +52,30 @@ On Ranger Admin host<br>
 
 Use CA-signed keystore or create self-signed certificates
 
->cd cd /etc/ranger/kms/conf<br>
+>cd /etc/ranger/kms/conf<br>
 >keytool -genkey -keyalg RSA -alias cert -keystore ranger-kms-keystore.jks -validity 360 -keysize 2048<br>
 
 Secure all keystores
 
 > chown kms:kms *.jks<br>
 > chmod 400 *.jks<br>
+
+## Add Ranger KMS Server certificate to Ranger Admin truststore
+
+Export KMS Server public certificate<br>
+
+> keytool -export -keystore ranger-kms-keystore.jks -alias cert -file ranger-kms-trust.cer<br>
+
+On Ranger Admin node, import Ranger KMS certificate
+> cd /etc/ranger/admin/conf<br>
+> keytool -import -file /root/ranger-kms-trust.cer   -alias  rangerkms  -keystore ranger-admin-truststore.jks<br>
+
+## Add Ranger KMS Server into HDFS "all client" truststore
+
+> /etc/security/clientKeys<br>
+> keytool -import -file /root/ranger-kms-trust.cer  -alias rangerkms -keystore allkeys.jks<br>
+
+Important: the same copy of upgraded *allkeys.jks* truststore should be distributed across all cluster.
 
 ## Configure Ranger KMS Server
 
@@ -67,29 +84,40 @@ Advanced ranger-kms-site<br>
 
 | Property | Value |
 | --------- | ----------- |
+| ranger.service.https.attrib.keystore.file |  /etc/ranger/kms/conf/ranger-kms-keystore.jks
+| ranger.service.https.attrib.client.auth | auth
+| ranger.service.https.attrib.keystore.keyalias | cert
+| ranger.service.https.attrib.keystore.pass | secret
+| ranger.service.https.attrib.ssl.enabled | on
+| ranger.service.https.port | 9393 (default)
 
+## Verify correct Ranger KMS URL in HDFS
 
+Ambari->HDFS->Configs->Advanced 
 
+Verify secure HTTP and valid port number (9393)
 
+| Property | Value
+| ---- | ----- |
+| dfs.encryption.key.provider.uri | kms://https@hdm2.sb.com:9393/kms
+| hadoop.security.key.provider.path | kms://https@hdm2.sb.com:9393/kms
 
+## Restart them all
 
+Restart Ranger, Ranger KMS and HDFS
 
+# Configure Policy Manager UI
 
-
-
-
-
-
-
-
-
-## Configure Policy Manager UI
-
-Log into Rnager KMS UI. It is the same URL as Ranger Admin UI but use *keyadmin* login user.<br>
+Log into Ranger KMS UI. It is the same URL as Ranger Admin UI but use *keyadmin* login user.<br>
 
 Acccess Manager->Service Manager->\<cluster name\>_kms
 
+Add *commonNameForCertificate* property, it is not defined as default.
 
+| Property | Value 
+| ----- | ----- |
+| KMS URL | kms://https@hdm2.sb.com:9393/kms |
+| commonNameForCertificate | rangerkmsplugin
 
 
 
