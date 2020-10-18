@@ -103,7 +103,7 @@ Provide DN of Ranger HBase plugin certificate to *Common Name for Certificate* f
 
 ![](https://github.com/stanislawbartkowski/hdpwiredencryption/blob/master/images/Zrzut%20ekranu%20z%202020-10-08%2023-50-52.png)
 
-# Verify
+## Verify
 
 Audit-> Plugins <br>
 
@@ -111,4 +111,25 @@ Audit-> Plugins <br>
 
 ![](https://github.com/stanislawbartkowski/hdpwiredencryption/blob/master/images/Zrzut%20ekranu%20z%202020-10-08%2023-54-23.png)
 
+## Test
 
+As *sb* user, try to create HBase table
+
+> hbase shell<br>
+> create 'emp', 'personal data', 'professional data'<br>
+```
+ERROR: org.apache.hadoop.hbase.security.AccessDeniedException: Insufficient permissions for user 'sb' (action=create)
+
+```
+
+Open Ranger UI Console and add temporarily *sb* permission to create *emp* table<br>
+
+![](https://github.com/stanislawbartkowski/hdpwiredencryption/blob/master/images/Zrzut%20ekranu%20z%202020-10-18%2012-43-50.png)
+
+Try again after a minute.
+
+> create 'emp', 'personal data', 'professional data'
+```
+Created table emp
+Took 4.0250 seconds                                                                                                                                                                            
+```
