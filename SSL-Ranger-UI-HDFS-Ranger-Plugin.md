@@ -98,6 +98,9 @@ Ranger->Configs->Advanced<br>
 | ranger.service.https.attrib.ssl.enabled | SSL enable | On
 | ranger.service.https.port | SSL port, should correspond to External URL | 6182
 | ranger.service.https.attrib.keystore.file | The same value as provided for  ranger.https.attrib.keystore.file<br>Add in "Custom ranger-admin-site" panel  | /etc/ranger/admin/conf/ranger-admin-keystore.jks
+| ranger.truststore.file | Truststore location (not documented in the HDP doc, but needed) | /etc/ranger/admin/conf/ranger-admin-truststore.jks
+| ranger.truststore.alias | alias | rangertrust |
+| ranger.truststore.password | password to read truststore | secret
 
 Ranger->Configs->Advanced ranger-ugsync-site
 
