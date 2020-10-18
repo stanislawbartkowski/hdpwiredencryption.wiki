@@ -41,6 +41,27 @@ On Ranger Admin node, import certificate into Ranger Admin trustore, use a diffe
 > cd /etc/ranger/admin/conf<br>
 > keytool -import -file /root/ranger-yarnAgent-trust.cer -alias rangerYarnAgentTrust -keystore ranger-admin-truststore.jks<br>
 
+## Prepare secure connection between Ranger Admin and Yarn RM REST/API
+
+On all Yarn RM nodes. <br>
+
+Export HDFS SSL certificate (shared with Yarn RM).<br>
+Ranger->HDFS->Conigs->Advanced->Advanced ssl-server<br>
+Property *ssl.server.keystore.location* (usually */etc/security/serverKeys/keystore.jks*).
+
+Export certificate.<br>
+> /etc/security/serverKeys<br>
+> keytool -export -keystore keystore.jks -alias cert -file cert.cer
+
+On Ranger Admin node.
+>cd /etc/ranger/admin/conf<br>
+>keytool -import -keystore ranger-admin-truststore.jks -file /root/cert.ver -alias yarnrmcert<node_id><br>
+
+
+
+
+
+
 ## Configure Yarn Ranger Plugin
 
 Yarn->Configs->Advanced->Advanced<br>
@@ -59,12 +80,21 @@ Restart Yarn and Ranger
 
 Ranger Admin UI-> Access Manager -> <cluster_name>_yarn <br>
 
-Use DN of Ranger Atlas Plugin certificate (*Common Name for Certificate* 
-Entrer DN of Ranger Atlas Plugin certificate (rangeryarnplugin) to *Common Name for Certificate* property.
+Enter DN of Ranger Atlas Plugin certificate (rangeryarnplugin) to *Common Name for Certificate* property.
+
+Make sure that *YARN REST URL* points to Yarn RM secure REST/AIP url (https://hdm1.sb.com:8090). In case of HA, enter the urls of all RM instances.
+
+# Test connection.
+
+Click "Test Connection" button. "Connected Successfully" is expected to be reported.
+
+
 
 # Verify
 
 Audit-> Plugins <br>
 
 \<cluster>_yarn should declare *HTTP Response Code* 200 with fresh date.
+
+# Test connection
 
