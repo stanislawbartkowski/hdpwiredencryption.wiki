@@ -108,7 +108,7 @@ Restart Ranger, Ranger KMS and HDFS
 
 # Configure Policy Manager UI
 
-Log into Ranger KMS UI. It is the same URL as Ranger Admin UI but use *keyadmin* login user.<br>
+Log into Ranger KMS UI. It is the same URL as Ranger Admin UI but using *keyadmin* login user.<br>
 
 Acccess Manager->Service Manager->\<cluster name\>_kms
 
@@ -117,8 +117,74 @@ Add *commonNameForCertificate* property, it is not defined as default.
 | Property | Value 
 | ----- | ----- |
 | KMS URL | kms://https@hdm2.sb.com:9393/kms |
-| commonNameForCertificate | rangerkmsplugin
+| commonNameForCertificate | rangerkmsplugin |
 
+![](https://github.com/stanislawbartkowski/hdpwiredencryption/blob/master/images/Zrzut%20ekranu%20z%202020-10-19%2001-01-36.png)
 
+# Verify
 
+Click "Test Connection" button in "Policy Manager UI" for Ranger KMS. "Connected Successfully." means success.
+
+Audit->Plugin Status<br>
+
+\<cluster name\>_lms plugin should be reported as active with fresh time.
+
+# Test 
+
+Run a simple test to be sure that Ranger KMS is working. Create HDFS encrypted directory and give *sb* user rights to read and write inside the directory.<br>
+
+## Create "safezone" key
+
+Launch Ranger KMS UI using *keyadmin* login name.<br>
+
+Encryption->Add New Key<br>
+![](https://github.com/stanislawbartkowski/hdpwiredencryption/blob/master/images/Zrzut%20ekranu%20z%202020-10-19%2001-12-08.png)
+
+## Create encrypted HDFS directory
+
+As *hdfs* user create HDFS */zone_encr* directory.
+
+> hdfs dfs -mkdir /zone_encr<br>
+> hdfs crypto -createZone -keyName safezone -path /zone_encr<br>
+> hdfs crypto -listZones<br>
+```
+/zone_encr  safezone 
+```
+## Grant *sb* user HDFS access to the directory
+
+Launch Ranger Admin UI and create HDFS policy for user *sb*
+
+![](https://github.com/stanislawbartkowski/hdpwiredencryption/blob/master/images/Zrzut%20ekranu%20z%202020-10-19%2001-16-07.png)
+
+## Check the encrypted zone
+
+As *sb* user, try to write a file into the encrypted directory.
+
+> echo "Top secret content" >secret.txt<br>
+> hdfs dfs -copyFromLocal secret.txt /zone_encr<br>
+```
+copyFromLocal: User:sb not allowed to do 'DECRYPT_EEK' on 'safezone'
+20/10/19 00:12:44 ERROR hdfs.DFSClient: Failed to close file: /zone_encr/secret.txt._COPYING_ with inode: 26219
+org.apache.hadoop.ipc.RemoteException(java.io.FileNotFoundException): File does not exist: /zone_encr/secret.txt._COPYING_ (inode 26219) Holder DFSClient_NONMAPREDUCE_1436735793_1 does not have any open files.
+	at org.apache.hadoop.hdfs.server.namenode.FSNamesystem.checkLease(FSNamesystem.java:2815)
+	at org.apache.hadoop.hdfs.server.namenode.FSDirWriteFileOp.completeFileInternal(FSDirWriteFileOp.java:685)
+
+```
+User *sb* is rejected as not having the privilege to access the encrypted directory
+
+## Grant user *sb* access to the encrypted zone
+
+Ranger KMS UI-> Acess Manager->\<cluster name\>_kms<br>
+
+![](https://github.com/stanislawbartkowski/hdpwiredencryption/blob/master/images/Zrzut%20ekranu%20z%202020-10-19%2001-21-15.png)
+
+## Check encrypted zone again
+
+As *sb* user<br>
+
+> hdfs dfs -copyFromLocal secret.txt /zone_encr<br>
+> hdfs dfs -cat /zone_encr/secret.txt<br>
+```
+Top secret content
+```
 
