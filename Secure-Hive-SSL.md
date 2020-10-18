@@ -10,7 +10,7 @@ On HiveServer2 node, prepare Ranger plugin keystore
 
 > cd /etc/hive/conf<br>
 
-Important: keep in mind CN name, do not use FQDN hostname, the CN name should be different than all other plugins CN names.
+Important: remember CN name, do not use FQDN hostname, the CN name should be different than all other plugins CN names.
 
 > keytool -genkey -keyalg RSA -alias rangerHiveAgent -keystore ranger-plugin-keystore.jks -validity 360 -keysize 2048<br>
 ```
