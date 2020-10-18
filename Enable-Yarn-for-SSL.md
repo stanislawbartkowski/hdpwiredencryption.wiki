@@ -88,7 +88,34 @@ Make sure that *YARN REST URL* points to Yarn RM secure REST/AIP url (https://hd
 
 Click "Test Connection" button. "Connected Successfully" is expected to be reported.
 
+# Test connection troubleshooting
 
+Analyze */var/log/ranger/admin/xa_portal.log* log file.
+
+Make sure that Yarn RM REST/API is responding on secure HTTP.
+
+> openssl s_client -connect hdm1.sb.com:8090<br>
+
+Try to query Yarn RM REST/API<br>
+
+> wget https://hdm1.sb.com:8090/ws/v1/cluster/scheduler --no-check-certificate
+
+Make sure that HDFS SSL certificate on RM Yarn node is imported into Ranger Admin truststore as described above.
+
+# More detailed troubleshooting.
+
+Enable SSL debug for Ranger Admin. It produces volumes of output and impacts the performance so should be disabled when not needed.
+
+Ranger->Config->Advanced->Advanced admin-log4j<br>
+<br>
+*ranger-env template*
+```
+# remove when not needed
+export JAVA_OPTS=" ${JAVA_OPTS}  -Djavax.net.debug=all  -Djava.security.debug=scl,access,failure "
+
+```
+
+Restart Ranger and refer to */var/log/ranger/admin/catalina.out*
 
 # Verify
 
@@ -96,5 +123,5 @@ Audit-> Plugins <br>
 
 \<cluster>_yarn should declare *HTTP Response Code* 200 with fresh date.
 
-# Test connection
+# Test Ranger Yarn plugin
 
