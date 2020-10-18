@@ -51,7 +51,8 @@ Hive->Configs->Advanced->Advanced ranger-stlas-policymgr-ssl
 Restart Hive and Ranger
 
 Ranger Admin UI-> Access Manager -> <cluster_name>_hive <br>
-Provide DN of Ranger Atlas Plugin certificate to *Common Name for Certificate* field.
+
+Enter DN of Ranger Atlas Plugin certificate (*rangerhiveplugin*) into *Common Name for Certificate* field.
 
 # Verify
 
