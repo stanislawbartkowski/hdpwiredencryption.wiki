@@ -60,3 +60,24 @@ Audit-> Plugins <br>
 
 \<cluster>_hive should declare *HTTP Response Code* 200 with fresh date.
 
+# Test
+
+As *sb* user, try to create a table in Hive default database.
+
+> beeline -n sb<br>
+> create table test (x int);<br>
+```
+Error: Error while compiling statement: FAILED: HiveAccessControlException Permission denied: user [sb] does not have [CREATE] privilege on [default/test] (state=42000,code=40000)
+```
+
+Create Hive Ranger policy for user *sb* and grant all privileges in *default* database.<br>
+
+![](https://github.com/stanislawbartkowski/hdpwiredencryption/blob/master/images/Zrzut%20ekranu%20z%202020-10-18%2020-36-34.png)
+
+Wait a minute and try again.
+
+> create table test (x int);<br>
+```
+INFO  : OK
+No rows affected (1,38 seconds)
+```
