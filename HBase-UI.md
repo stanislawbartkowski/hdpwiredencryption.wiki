@@ -6,7 +6,7 @@ https://docs.cloudera.com/HDPDocuments/HDP3/HDP-3.1.5/configuring-wire-encryptio
 
 # Prepare HBase UI keystore
 
-The secure keystore can be created as self-signed or CA Certificate. The keystore should be created on HBase Mastger node. In case of HA enabled, the same copy of keystore and trustore should be located on both nodes at the same directory. <br>
+The secure keystore can be created as a self-signed or CA Certificate. The keystore should be created on HBase Master node. In case of HA enabled, the same copy of keystore and trustore should be located on both nodes at the same directory. <br>
 
 Create  self-signed:
 > cd /etc/hbase/conf<br>
@@ -55,7 +55,7 @@ https://github.com/stanislawbartkowski/hdpwiredencryption/wiki/SSL-Ranger-UI-HDF
 On HBase Master node, prepare Ranger plugin keystore
 > cd /etc/hbase/conf<br>
 
-Important: keep in mind CN name, do not use FQDN host name, the CN name should be different then all other plugins CN names.
+Important: keep in mind CN name, do not use FQDN hostname, the CN name should be different than all other plugins CN names.
 
 
 > keytool -genkey -keyalg RSA -alias rangerHBaseAgent -keystore ranger-plugin-keystore.jks -validity 360 -keysize 2048<br>
@@ -122,7 +122,7 @@ ERROR: org.apache.hadoop.hbase.security.AccessDeniedException: Insufficient perm
 
 ```
 
-Open Ranger UI Console and add temporarily *sb* permission to create *emp* table<br>
+Open Ranger UI Console and grant temporarily *sb* permission to create *emp* table<br>
 
 ![](https://github.com/stanislawbartkowski/hdpwiredencryption/blob/master/images/Zrzut%20ekranu%20z%202020-10-18%2012-43-50.png)
 
