@@ -4,11 +4,13 @@ Activating NiFi UI for SSL requires creating keystore and trustore, configuring 
 <br>
 
 CA-signed keystore and truststore.<br> 
-To encrypt the communication, the NiFi instance is using certificates issued by "NIFI CERTIFICATE AUTHORITY" component. The keystore for this service can be found on a designed node as */etc/nifi/conf/nifi-certificate-authority-keystore.jks". But the "NIFI CERTIFICATE AUTHORITY" accepts only root certificate, particularly self-signed certificate, and I found it impossible to overcome. There is a procedure to inject Intermediate Certificate Authority but it is very hard to implement it.
+There is an additional service, "NIFI CERTIFICATE AUTHORITY" providing certificates for SSL based communication. The certificates are signed by root certificate located in */etc/nifi/conf/nifi-certificate-authority-keystore.jks* on "NIFI CERTIFICATE NODE".<br>
+
+There is a procedure to inject externally CA-signed intermediate certificate.
 
 https://docs.cloudera.com/HDPDocuments/HDF3/HDF-3.3.1/nifi-toolkit/content/using-an-existing-intermediate-certificate-authority-ca.html
 
-So the description below is related only to self-signed certificate NiFi UI SSL communication.
+The description below is related only to self-signed certificate NiFi UI SSL communication.
 
 ## Keystore and trustore
 
