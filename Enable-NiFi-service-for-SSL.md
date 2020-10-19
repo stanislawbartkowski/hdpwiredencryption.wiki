@@ -37,11 +37,53 @@ DN from this example: **CN=hdm2.sb.com, OU=NIFI**. This DN is later used in the 
 ## Prepare client certificate
 
 NiFi UI requires client certificate authentication. Use the CA-signed certificate or self-signed certificate.<br>
-Self-signed certificate<br>
+
+### Self-signed certificate<br>
 > openssl req -x509 -newkey rsa:4096 -keyout key.pem -out cert.pem -days 365<br>
 > openssl pkcs12 -export -in cert.pem -inkey key.pem -out keystore.p12 -name adminclient<br>
 
-Identify the DN of the certificate.
+### Use "NIFI CERTIFICATE AUTHORITY" to create a client certificate
+
+Values for -t, -p and -c parameters can be read from */etc/nifi/conf/nifi-certificate-authority.json* configuration files.
+
+```
+{
+........
+  "keyStore" : "/usr/hdf/current/nifi/conf/nifi-certificate-authority-keystore.jks",
+  "keyStoreType" : "jks",
+  "keyStorePassword" : "tQ549j4BoJMnA8wQirWQjJORWVDP5kLJbhsqAtmuakY",
+  "keyPassword" : "tQ549j4BoJMnA8wQirWQjJORWVDP5kLJbhsqAtmuakY",
+  "token" : "JfbQ4MwZ83Dgcytw",
+  "caHostname" : "hdw2.sb.com",
+  "port" : 10443,
+...........
+}
+
+```
+
+> /usr/hdf/3.5.1.0-17/nifi-toolkit/bin/tls-toolkit.sh client -D "CN=admin, OU=NIFI" -t JfbQ4MwZ83Dgcytw -p 10443 -c hdw2.sb.com
+The tool creates a local config.json file. Particularly, the file contains a password for newly created *keystore.jks*.
+> vi config.json<br>
+```
+{
+....
+  "keyStorePassword" : "1Y9iEo86Bqcy1HKbd0yACb4L4eL8RnOb/k1Jy2Sy5yU",
+  "keyPassword" : "1Y9iEo86Bqcy1HKbd0yACb4L4eL8RnOb/k1Jy2Sy5yU",
+...
+}
+
+```
+
+The password can be changed to more appropriate if necessary.
+
+> keytool -storepasswd -keystore keystore.jks<br>
+
+Transform jks keystore to pkc12 truststore
+
+> keytool -importkeystore -srckeystore keystore.jks -destkeystore keystore.p12 -deststoretype PKCS12 -srcalias nifi-key<br>
+
+### Identify the DN of the certificate.
+
 > keytool -list -keystore keystore.p12 -alias adminclient -v<br>
 ```
 Entry type: PrivateKeyEntry
