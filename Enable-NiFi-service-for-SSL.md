@@ -1,4 +1,4 @@
-# Enable NiFi UI for SSL, Ranger Plugin not active
+# Enable NiFi UI for SSL, (Ranger Plugin not active)
 
 Activating NiFi UI for SSL requires creating keystore and trustore, configuring NiFi using Ambari Console and defining the admin user. Before configuring, the NiFi service should be stopped.
 <br>
