@@ -40,7 +40,7 @@ NiFi UI requires client certificate authentication. Use the CA-signed certificat
 
 ### Self-signed certificate<br>
 > openssl req -x509 -newkey rsa:4096 -keyout key.pem -out cert.pem -days 365<br>
-> openssl pkcs12 -export -in cert.pem -inkey key.pem -out keystore.p12 -name adminclient<br>
+> openssl pkcs12 -export -in cert.pem -inkey key.pem -out keystore.p12 -name nifi-key<br>
 
 ### Use "NIFI CERTIFICATE AUTHORITY" to create a client certificate
 
@@ -61,7 +61,8 @@ Values for -t, -p and -c parameters can be read from */etc/nifi/conf/nifi-certif
 
 ```
 
-> /usr/hdf/3.5.1.0-17/nifi-toolkit/bin/tls-toolkit.sh client -D "CN=admin, OU=NIFI" -t JfbQ4MwZ83Dgcytw -p 10443 -c hdw2.sb.com
+> /usr/hdf/3.5.1.0-17/nifi-toolkit/bin/tls-toolkit.sh client -D "CN=admin, OU=NIFI" -t JfbQ4MwZ83Dgcytw -p 10443 -c hdw2.sb.com<br>
+
 The tool creates a local config.json file. Particularly, the file contains a password for newly created *keystore.jks*.
 > vi config.json<br>
 ```
@@ -82,9 +83,14 @@ Transform jks keystore to pkc12 truststore
 
 > keytool -importkeystore -srckeystore keystore.jks -destkeystore keystore.p12 -deststoretype PKCS12 -srcalias nifi-key<br>
 
+Export certificate<br>
+
+> keytool -export -keystore keystore.jks -alias nifi-key -file cert.cer<br>
+
+
 ### Identify the DN of the certificate.
 
-> keytool -list -keystore keystore.p12 -alias adminclient -v<br>
+> keytool -list -keystore keystore.p12 -alias nifi-key -v<br>
 ```
 Entry type: PrivateKeyEntry
 Certificate chain length: 1
