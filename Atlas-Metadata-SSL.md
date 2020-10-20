@@ -116,7 +116,7 @@ Restart Atlas and Ranger
 
 Ranger Admin UI-> Access Manager -> <cluster_name>_atlas <br>
 Provide DN of Ranger Atlas Plugin certificate to *Common Name for Certificate* field.
-![](https://github.com/stanislawbartkowski/hdpwiredencryption/blob/master/images/Zrzut%20ekranu%20z%202020-10-09%2012-52-04.png)
+![](https://github.com/stanislawbartkowski/hdpwiredencryption/blob/master/images/Zrzut%20ekranu%20z%202020-10-20%2013-23-49.png)
 
 # Verify
 
