@@ -115,7 +115,8 @@ Atlas->Configs->Advanced->Advanced ranger-stlas-policymgr-ssl
 Restart Atlas and Ranger
 
 Ranger Admin UI-> Access Manager -> <cluster_name>_atlas <br>
-Provide DN of Ranger Atlas Plugin certificate to *Common Name for Certificate* field.
+Provide DN of Ranger Atlas Plugin certificate to *Common Name for Certificate* field.<br>
+Make sure that *atlas.rest.address* contains secure URL, here https://hdm2.sb.com:21443. The secure port is *atlas.server.https.port* property in Atlas configuration.<br>
 ![](https://github.com/stanislawbartkowski/hdpwiredencryption/blob/master/images/Zrzut%20ekranu%20z%202020-10-20%2013-23-49.png)
 
 # Verify
