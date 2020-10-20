@@ -1,6 +1,6 @@
 # Knox UI on SSL
 
-Knox UI is enabled for SSL immediately after installation. As a default, self-signed certificated and keystore is created. In order to replace it with CA-signed certificate, the following piece of advice can be helpful.
+Knox UI is enabled for SSL immediately after installation. As a default, self-signed certificated and keystore is created. In order to replace it with CA-signed certificate, follow the guidelines.<br>
 
 If "Knox Master Secret" is still available, just recreate CA keystore in */usr/hdp/current/knox-server/data/security/keystores/gateway.jks* using "Knox Master Secret" password and CA-signed key/certificate under *gateway-identity* alias. 
 
