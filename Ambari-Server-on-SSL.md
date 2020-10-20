@@ -62,4 +62,15 @@ Restart Ambari Server.
 
 Open Ambari Server Console on a secure port: https://\<ambari host\>:8443
 
+# Ambari Views
 
+Make sure that Ambari truststore is created.
+https://github.com/stanislawbartkowski/hdpwiredencryption#ambari-metrics
+
+Import into Ambari truststore certificates from NameNode(s) and RM nodes.
+
+In case of RM (Yarn Queue Manager) verify */etc/hosts*. If RM static address is included there, make sure that FQDN name precedes short hostname. Otherwise, Yarn Queue Manager will resolve RM IP address to a short hostname and will not find a certificate having FQDN as CN value.
+```
+192.168.122.111  hdm1.sb.com hdm1
+
+```
