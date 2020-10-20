@@ -49,17 +49,13 @@ Export HDFS SSL certificate (shared with Yarn RM).<br>
 Ranger->HDFS->Conigs->Advanced->Advanced ssl-server<br>
 Property *ssl.server.keystore.location* (usually */etc/security/serverKeys/keystore.jks*).
 
-Export certificate.<br>
+Export Yarn certificate.<br>
 > /etc/security/serverKeys<br>
 > keytool -export -keystore keystore.jks -alias cert -file cert.cer
 
 On Ranger Admin node.
 >cd /etc/ranger/admin/conf<br>
 >keytool -import -keystore ranger-admin-truststore.jks -file /root/cert.ver -alias yarnrmcert<node_id><br>
-
-
-
-
 
 
 ## Configure Yarn Ranger Plugin
@@ -82,7 +78,7 @@ Ranger Admin UI-> Access Manager -> <cluster_name>_yarn <br>
 
 Enter DN of Ranger Atlas Plugin certificate (rangeryarnplugin) to *Common Name for Certificate* property.
 
-Make sure that *YARN REST URL* points to Yarn RM secure REST/AIP url (https://hdm1.sb.com:8090). In case of HA, enter the urls of all RM instances.
+Make sure that *YARN REST URL* points to Yarn RM secure REST/AIP url (https://hdm1.sb.com:8090). In the case of HA, enter the list urls of all RM instances separated by a comma.
 
 # Test connection.
 
