@@ -25,6 +25,8 @@ https://www.ibm.com/support/pages/ibm-biginsights-how-update-knox-master-secret-
 > chown knox: /usr/hdp/current/knox-server/data/security/keystores/*<br>
 
 * Start Knox Gateway service
+<br>
+Launch Knox UI. In the test environment, start Demo LDAP and default UI credentials are admin/admin-password.
 
 # Enable Knox Ranger Plugin for SSL
 
