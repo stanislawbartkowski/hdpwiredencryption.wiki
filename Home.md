@@ -15,3 +15,4 @@ Welcome to the hdpwiredencryption wiki!
 | Storm UI for SSL | https://github.com/stanislawbartkowski/hdpwiredencryption/wiki/Storm-UI-for-SSL
 | Streaming Analytics Manager (SAM) UI  | https://github.com/stanislawbartkowski/hdpwiredencryption/wiki/Streamline-Analitycs-SAM-UI-for-SSL
 | Ranger KMS for SSL | https://github.com/stanislawbartkowski/hdpwiredencryption/wiki/Ranger-KMS-for-SSL
+| Log Search UI for SSL (not working) | https://github.com/stanislawbartkowski/hdpwiredencryption/wiki/Log-Search-UI-for-SSL
