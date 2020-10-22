@@ -21,7 +21,7 @@ Custom spark2-defaults
 | spark.ssl.keyStore | /etc/security/serverKeys/keystore.jks
 | spark.ssl.keyStorePassword | secret |
 | spark.ssl.protocol | TLS |
-| spark.ssl.trustStore | /etc/security/serverKeys/truststore.jks |
+| spark.ssl.trustStore | /etc/security/clientKeys/allkeys.jks |
 | spark.ssl.trustStorePassword | secret
 | spark.ui.https.enabled | true
 
