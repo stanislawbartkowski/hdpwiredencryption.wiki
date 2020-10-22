@@ -25,7 +25,7 @@ Export certificate<br>
 
 Secure key and certificate<br>
 > chown ams: ams-grafana.crt<br>
-> chown ams:hadoop ams-grafana.key<br>
+> chown ams: ams-grafana.key<br>
 > chmod 400 ams-grafana.crt<br>
 > chmod 400 ams-grafana.key<br>
 
