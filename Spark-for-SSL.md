@@ -29,4 +29,4 @@ Restart Spark2
 
 # Verify
 
-Spark History UI is launched on secure HTTP.
+Spark History UI is launched on secure HTTP. Make sure that in the URL the secure port is included, a default value is 18481
