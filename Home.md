@@ -17,3 +17,4 @@ Welcome to the hdpwiredencryption wiki!
 | Ranger KMS for SSL | https://github.com/stanislawbartkowski/hdpwiredencryption/wiki/Ranger-KMS-for-SSL
 | Log Search UI for SSL (not working) | https://github.com/stanislawbartkowski/hdpwiredencryption/wiki/Log-Search-UI-for-SSL
 | Spark2 for SSL | https://github.com/stanislawbartkowski/hdpwiredencryption/wiki/Spark-for-SSL
+| Grafana Dashboard for SSL | https://github.com/stanislawbartkowski/hdpwiredencryption/wiki/Grafana-UI
