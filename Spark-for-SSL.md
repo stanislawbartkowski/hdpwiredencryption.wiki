@@ -4,7 +4,7 @@ https://docs.cloudera.com/HDPDocuments/HDP3/HDP-3.1.5/configuring-spark/content/
 
 # Keystores and trustores
 
-Create a new keystore and truststore, self-signed or CA-signed, or reuse existing assuming that HDFS/Yarn/Tez/MapReduce wired encryption is enabled. Together with Spark wired encryption, Spark History UI is also listening on secure HTTP.
+Create a new keystore and truststore, self-signed or CA-signed, or reuse existing assuming that HDFS/Yarn/Tez/MapReduce wired encryption is enabled. Together with Spark wired encryption enabled, Spark History UI is also listening on secure HTTP.
 
 # Configuration
 
