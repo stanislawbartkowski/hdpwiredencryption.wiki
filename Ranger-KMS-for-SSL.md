@@ -24,6 +24,10 @@ Create Ranger KMS truststore by importing Ranger Admin public certificate.<br>
 
 > keytool -import -file /root/ranger-admin-trust.cer -alias rangeradmintrust -keystore ranger-plugin-truststore.jks<br>
 
+Secure stores<br>
+> chown kms:kms *.jks<br>
+>  chmod 400 *.jks<br>
+
 ## Configure Ranger KMS Plugin
 
 Ambari->Ranger KMS->Config->Advanced<br>
