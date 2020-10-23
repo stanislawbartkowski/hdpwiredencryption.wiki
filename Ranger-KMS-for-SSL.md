@@ -54,7 +54,7 @@ On Ranger Admin host<br>
 
 ## Create Ranger KMS Server keystore
 
-Use CA-signed keystore or create self-signed certificates
+Use CA-signed keystore or create self-signed certificates. If HDFS/Yarn/Tez/RM encryption is implemented, you can skip all steps and use */etc/scurity/serverKey/keystore.jks* directly.
 
 >cd /etc/ranger/kms/conf<br>
 >keytool -genkey -keyalg RSA -alias cert -keystore ranger-kms-keystore.jks -validity 360 -keysize 2048<br>
@@ -88,7 +88,8 @@ Advanced ranger-kms-site<br>
 
 | Property | Value |
 | --------- | ----------- |
-| ranger.service.https.attrib.keystore.file |  /etc/ranger/kms/conf/ranger-kms-keystore.jks
+| ranger.service.https.attrib.keystore.file |  /etc/ranger/kms/conf/ranger-kms-keystore.jks<br>
+|  | (or use already available certificates) /etc/security/serverKey/keystore.jks |
 | ranger.service.https.attrib.client.auth | auth
 | ranger.service.https.attrib.keystore.keyalias | cert
 | ranger.service.https.attrib.keystore.pass | secret
