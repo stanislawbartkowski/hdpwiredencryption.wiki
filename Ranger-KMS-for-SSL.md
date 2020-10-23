@@ -38,7 +38,7 @@ Advanced ranger-kms-policymgr-ssl<br>
 | xasecure.policymgr.clientssl.keystore | /etc/ranger/kms/conf/ranger-plugin-keystore.jks
 | xasecure.policymgr.clientssl.keystore.password | secret
 | xasecure.policymgr.clientssl.truststore | /etc/ranger/kms/conf/ranger-plugin-truststore.jks
-| xasecure.policymgr.clientssl.truststore.password | secure
+| xasecure.policymgr.clientssl.truststore.password | secret
 
 ## Add Ranger KMS plugin certificate into Ranger Admin truststore
 
