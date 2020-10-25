@@ -1,5 +1,9 @@
 # Enable Storm UI for SSL
 
+
+Important: If Storm is going to work as Streaming Engine in Streaming Analytics Manager, do not enable SSL. The SAM is not cooperating with secured Storm<br>.
+
+
 https://community.cloudera.com/t5/Community-Articles/How-to-enable-SSL-for-Storm-UI/ta-p/249009
 
 ## Prepare keystore
