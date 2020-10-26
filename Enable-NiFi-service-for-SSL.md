@@ -12,7 +12,7 @@ https://docs.cloudera.com/HDPDocuments/HDF3/HDF-3.3.1/nifi-toolkit/content/using
 
 The description below is related only to self-signed certificate NiFi UI SSL communication.
 
-**Important**: If you want to use CA-signed certificate or certificate created outside "NIFI CERTIFICATE AUTHORITY", make sure that "Subject Alternative Names" certificate extension contained FQDN hostname. 
+**Important**: If you want to use CA-signed certificate or certificate created outside "NIFI CERTIFICATE AUTHORITY", make sure that "Subject Alternative Names" certificate extension contains FQDN hostname. 
 
 ## Keystore and trustore
 
